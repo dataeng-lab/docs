@@ -9,12 +9,17 @@ what goes in, what comes out, and what it costs.
 
 ## What an LLM call is
 
-An LLM takes a sequence of text and predicts what comes next, one token at a time. Through an API, a call looks
-like this:
+An LLM takes a sequence of text and predicts what comes next, one token at a time.
 
-- **Input**: a list of messages. A *system* message sets the rules ("you classify support tickets, answer in
-  JSON"), then *user* and *assistant* messages hold the conversation, and *tool* messages carry results back
-  from functions the model asked to call.
+![The LLM reads the input tokens, gives a probability for every possible next token, picks one, appends it to the input and repeats](./img/next-token-prediction.excalidraw.svg)
+
+Through an API, a call looks like this:
+
+- **Input**: a list of messages, each with a role:
+  - *system*: the rules for the whole call, such as "you classify support tickets, answer in JSON".
+  - *user*: what the person (or your code) asks.
+  - *assistant*: what the model answered in earlier turns.
+  - *tool*: the result of a function the model asked to call.
 - **Output**: generated text, or a structured request to call a tool.
 
 The model is **stateless**. It remembers nothing between calls. A "conversation" is your application sending
@@ -51,6 +56,8 @@ Then ask whether you need a full run every day, or only for new and changed rows
 
 The **context window** is the maximum number of tokens a single call can handle, input and output together.
 Current models range from tens of thousands to over a million tokens.
+
+![Input tokens (system prompt, conversation history, tool results, current question) and output tokens (the generated answer) share one context window](./img/context-window.excalidraw.svg)
 
 A large window doesn't mean you should fill it:
 
