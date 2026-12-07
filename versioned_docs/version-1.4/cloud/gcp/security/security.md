@@ -8,7 +8,7 @@ The **who** part of an IAM policy can be:
 
 - Google account
 - Google group
-- service account
+- Service account
 - Cloud Identity domain
 
 The **can do what** part of an IAM policy is defined by a **role**.
@@ -22,20 +22,20 @@ A role is a collection of permissions.
   - Editor
   - Viewer
   - Billing Admin
-- Predefinded roles (Managed by Google)
+- Predefined roles (managed by Google)
 - Custom roles
-  -  Can only be applied to either the project level or organization level. They can’t be applied to the folder level.
+  - Can only be applied to either the project level or organization level. They can’t be applied to the folder level.
 
 ### Cloud Identity
 
 - IDaaS (Identity as a Service)
-- Origanilly from G-Suite
-- Allows Single Sing On (SSO)
+- Originally from G Suite
+- Allows Single Sign-On (SSO)
 - Available identities:
   - Google account (managed account) or unmanaged account
-  - Service acount
-    - Used when you want authenticate machines to like VM to use other GCP services
-  - Google Group, G-Suite Domain, Cloud Identity Domain
+  - Service account
+    - Used when you want to authenticate machines like VMs to use other GCP services
+  - Google Group, G Suite Domain, Cloud Identity Domain
 
 ### Resources
 

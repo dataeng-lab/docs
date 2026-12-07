@@ -1,12 +1,12 @@
 # Cloud SQL
 
-- Fully managed relational databases service
-- **Available RDMS**
-  - Postgresql
-  - MySql
+- Fully managed relational database service
+- **Available RDBMS**
+  - PostgreSQL
+  - MySQL
   - SQL Server
 - Accessible from other GCP services and external services
-- Benefit from Google security
+- Benefits from Google security
 - Vertical scaling (read and write)
 - Scale up to 64 processor cores and more than 100 gigabytes of RAM
 - Horizontally (read)

@@ -2,7 +2,7 @@
 
 - Formerly CloudWatch Events
 - Schedule: cron jobs
-- Event Pattern: Event rules to react to a service doing somthing
+- Event Pattern: Event rules to react to a service doing something
 - Trigger Lambda functions, send SQS/SNS messages...
 - Type:
   - Default Event Bus

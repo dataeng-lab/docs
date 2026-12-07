@@ -1,6 +1,6 @@
 # Media Services
 
-## Elastic transcoder
+## Elastic Transcoder
 
 - Allows businesses and developers to convert (or transcode) media files from their original format into versions that are optimized for various devices, such as smartphones, tablets, and PCs
 

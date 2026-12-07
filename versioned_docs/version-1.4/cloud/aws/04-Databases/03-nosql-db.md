@@ -1,7 +1,7 @@
 # NoSQL Databases
 
-- AWS Document DB (Mongodb)
-- Amazon keyspaces (for Apache Cassandra)
-- Neptune (Graph db)
+- AWS DocumentDB (MongoDB)
+- Amazon Keyspaces (for Apache Cassandra)
+- Neptune (graph database)
 - Amazon QLDB (Quantum Ledger Database)
 - Amazon Timestream (time series database)

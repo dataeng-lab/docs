@@ -1,15 +1,14 @@
 # Relational Database Service (RDS)
 
-- [Relational Database Service (RDS)](#relational-database-service-rds)
-  - [Storage Auto Scaling](#storage-auto-scaling)
-  - [Multi-AZ](#multi-az)
-  - [Read replicas](#read-replicas)
-  - [RDS Custom](#rds-custom)
-  - [Encryption](#encryption)
-  - [Backups](#backups)
-  - [RDS \& Aurora Security](#rds--aurora-security)
-  - [Scaling](#scaling)
-  - [RDS Proxy](#rds-proxy)
+- [Storage Auto Scaling](#storage-auto-scaling)
+- [Multi-AZ](#multi-az)
+- [Read replicas](#read-replicas)
+- [RDS Custom](#rds-custom)
+- [Encryption](#encryption)
+- [Backups](#backups)
+- [RDS \& Aurora Security](#rds--aurora-security)
+- [Scaling](#scaling)
+- [RDS Proxy](#rds-proxy)
 
 ## Storage Auto Scaling
 
@@ -23,7 +22,7 @@
 
 ## Multi-AZ
 
-- An exact copy of your  database in another AZ
+- An exact copy of your database in another AZ
 - Used for disaster recovery
 - In the event of a failure, RDS will automatically fail over to the standby instance
 
@@ -33,17 +32,17 @@
 - Great for read-heavy workloads and takes the load off your primary database
 - Can be **within AZ**, **cross-AZ** or **Cross-region**
 - Can be promoted to be their own databases
-- Require automatic backup
+- Require automatic backups
 - Used to boost performance
 - Can have **up to 5 replicas** of a database
-- Each Read Replicas will have its own DNS Endpoint
+- Each Read Replica will have its own DNS Endpoint
 - Provides asynchronous replication
 
 ## RDS Custom
 
 - Supported only by Oracle and SQL Server
-- Gives full access to underlining OS
-- Deactivate automation mode when performing task on the OS and before some action take a snapshot
+- Gives full access to underlying OS
+- Deactivate automation mode when performing tasks on the OS, and take a snapshot before any action
 
 ## Encryption
 
@@ -57,7 +56,7 @@
   - Stores transaction logs throughout the day
   - They are enabled by default
   - All data is stored inside S3
-  - There is no additional charge for buckup storage
+  - There is no additional charge for backup storage
   - Storage I/O may be suspended during backup
 - Manual Snapshots
   - Taken manually by the user
@@ -66,7 +65,7 @@
 ## RDS & Aurora Security
 
 - **At-rest encryption**
-  - Database master and replicas encryption using AWS KMS must be defined as launch time
+  - Database master and replicas encryption using AWS KMS must be defined at launch time
   - If the master is not encrypted, the read replicas cannot be encrypted
   - To encrypt an un-encrypted database, go through a DB Snapshot and restore as encrypted
 - **In-flight encryption**
@@ -93,5 +92,5 @@
 - Reduces DB workload by requiring fewer connections
 - Simplifies application logic
 - Enforce IAM Authentication for DB, and securely store credentials in AWS Secrets Manager
-- Can be used with Postgres, MySQL or Aurora
+- Can be used with PostgreSQL, MySQL or Aurora
 - Serverless, autoscaling, highly available (multi-AZ)

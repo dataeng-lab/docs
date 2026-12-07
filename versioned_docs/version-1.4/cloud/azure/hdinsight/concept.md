@@ -1,23 +1,21 @@
-- HDInsight cluster's ability to access files in Data Lake Storage Gen2 is controlled through managed identities
+- An HDInsight cluster's ability to access files in Data Lake Storage Gen2 is controlled through managed identities
 - ACLs aren't inherited, so reapplying ACLs requires updating the ACL on every file and subdirectory
+- Spark apps run as sets of processes coordinated by SparkContext
+- Apache Livy
+- Azure Event Hubs
+- ODBC driver for connectivity from tools such as Power BI
 
-- Spark Apps run as sets of process coordinated by Spark Context.
-  
-- Apache livy
-- Azure event hubs
-- ODBC driver for connectivity from tools such Power BI.
+## Security
 
-
-## Security 
 - Security perimeter
 - Authentication
-    - AD Auth
-    - Multi-user
-    - RBAC ACL
+  - AD Auth
+  - Multi-user
+  - RBAC ACL
 - Authorization
   - Ranger
 - Auditing
-  - Azure monitor
+  - Azure Monitor
 - Encryption
-    - At rest: costumer key
-    - In transit: TLS, IPSec
+  - At rest: customer key
+  - In transit: TLS, IPSec
