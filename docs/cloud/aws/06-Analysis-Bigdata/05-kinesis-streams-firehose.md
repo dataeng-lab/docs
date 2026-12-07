@@ -1,4 +1,4 @@
-# Kinesis
+# Kinesis Data Streams and Firehose
 
 - [1. Kinesis Streams](#1-kinesis-streams)
   - [Kinesis Streams Shards](#kinesis-streams-shards)
@@ -25,7 +25,7 @@
 - Number of shards can evolve over time (reshard, merge)
 - **Records are not ordered globally; they are ordered per shard**
 
-![Kinesis record](../screenshots/kinesis_record.png)
+![Kinesis record](./screenshots/kinesis_record.png)
 
 ### Limits
 
@@ -65,7 +65,7 @@
   - CloudWatch Logs & Events
   - IoT rules action
 
-![Kinesis Data Firehose read and write](../screenshots/kdf_read_write.PNG)
+![Kinesis Data Firehose read and write](./screenshots/kdf_read_write.PNG)
 
 - Firehose Buffer Size
   - Firehose accumulates records in a buffer

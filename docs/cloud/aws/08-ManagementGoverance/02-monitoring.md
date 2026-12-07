@@ -1,4 +1,4 @@
-# Monitoring
+# Managed Prometheus and Grafana
 
 ## Amazon Managed Service for Prometheus
 

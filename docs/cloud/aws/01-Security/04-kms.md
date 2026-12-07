@@ -4,7 +4,7 @@
 - Create and control (manages) keys used to encrypt the data
 - Fully managed
 - Fully integrated with IAM for authorization
-- Able to audit KMS Key usage using [CloudTrail](../00-Security/cloudTrail.md)
+- Able to audit KMS Key usage using [CloudTrail](./06-cloudTrail.md)
 - Seamlessly integrated into most AWS services (EBS, S3, ...)
 - Keys
   - AWS-owned keys

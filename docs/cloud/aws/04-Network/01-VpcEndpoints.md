@@ -12,4 +12,4 @@
     - Most AWS Services
     - Also called **VPC PrivateLink**
 
-![VPC endpoint](../00-Security/screenshots/endpoints.png)
+![VPC endpoint](../01-Security/screenshots/endpoints.png)
