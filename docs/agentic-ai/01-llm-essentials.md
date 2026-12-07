@@ -9,8 +9,11 @@ what goes in, what comes out, and what it costs.
 
 ## What an LLM call is
 
-An LLM takes a sequence of text and predicts what comes next, one token at a time. Through an API, a call looks
-like this:
+An LLM takes a sequence of text and predicts what comes next, one token at a time.
+
+![The LLM reads the input tokens, gives a probability for every possible next token, picks one, appends it to the input and repeats](./img/next-token-prediction.excalidraw.svg)
+
+Through an API, a call looks like this:
 
 - **Input**: a list of messages, each with a role:
   - *system*: the rules for the whole call, such as "you classify support tickets, answer in JSON".
