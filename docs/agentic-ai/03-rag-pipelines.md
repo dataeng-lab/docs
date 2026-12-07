@@ -9,6 +9,21 @@ in the model's context, so the model answers from your data instead of from memo
 assistant ("ask our docs", "ask the runbooks", "ask the contracts") is built this way, and agents use the same
 mechanism through a search tool.
 
+## Why RAG is needed
+
+A model on its own can't answer questions about your company reliably:
+
+- **It has never seen your data.** Internal docs, tickets, contracts and tables weren't in its training set.
+- **Its knowledge is frozen.** It stops at a training cutoff date, so anything that changed since is missing.
+- **It guesses when it doesn't know.** Without the facts in front of it, it produces a plausible answer
+  instead of saying it doesn't know (see [hallucinations](./01-llm-essentials.md#hallucinations)).
+- **You can't send everything.** Your documents don't fit in the
+  [context window](./01-llm-essentials.md#context-window), and sending even part of them on every call would
+  be slow and expensive.
+
+RAG solves all four by sending only the few passages that matter for each question. As a bonus, you know which
+sources the answer came from, and you can filter them by what the user is allowed to see.
+
 ## RAG or fine-tuning?
 
 People often ask whether they should fine-tune a model on their documents instead. For factual knowledge, RAG
