@@ -32,6 +32,8 @@ Models read and write **tokens**, which are chunks of text a few characters long
 roughly 4 characters or three quarters of a word. Other languages, code, JSON and long numbers usually need more
 tokens for the same amount of meaning.
 
+![A 34-character English sentence and a 19-character JSON snippet both split into 7 tokens: rare words, numbers and JSON symbols break into smaller pieces, and each token maps to the number the model actually receives](./img/tokens.excalidraw.svg)
+
 Tokens matter because everything is measured in them:
 
 - **Price** is per million input tokens and per million output tokens. Output tokens typically cost several
@@ -106,7 +108,7 @@ that isn't in the text. Keep validating values against what you know (does this 
 
 A **hallucination** is a fluent, confident answer that is false. It happens because the model generates
 plausible text, not retrieved facts. The model also knows nothing about your company's data, and its general
-knowledge stops at a training cutoff date.
+knowledge stops at a ***training cutoff date***.
 
 What reduces hallucinations is mostly a data problem:
 
