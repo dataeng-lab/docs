@@ -1,15 +1,15 @@
 # Compute
 
-## Compute engine
+## Compute Engine
 
 ## Kubernetes Engine
 
-- Managed orchestrated environnement for containerrized app
+- Managed orchestrated environment for containerized apps
 - Serverless
 - Benefits:
-  - Load Balancing intergrated
-  - Automtic upgrade
-  - Logging and monitoring is handled by stackdriver
+  - Integrated load balancing
+  - Automatic upgrades
+  - Logging and monitoring are handled by Stackdriver
   - ...
 
 ## App Engine
@@ -24,5 +24,5 @@
 
 ## Cloud Run
 
-- Is a managed compute platform that runs stateless containers via web requests or Hub sub events
+- Is a managed compute platform that runs stateless containers via web requests or Pub/Sub events
 - Serverless service

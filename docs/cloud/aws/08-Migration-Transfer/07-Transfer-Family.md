@@ -1,6 +1,6 @@
 # AWS Transfer Family
 
-- Allows to easily move files **in** and **out** of S3 or EFS FTP Protocol
+- Allows you to easily move files **in** and **out** of S3 or EFS using FTP protocols
 - It supports:
   - File Transfer Protocol (FTP)
   - File Transfer Protocol over SSL (FTPS)

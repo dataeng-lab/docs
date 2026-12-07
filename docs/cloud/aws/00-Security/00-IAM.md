@@ -8,15 +8,15 @@
 ## Permission
 
 - It's defined using JSON file
-- Explicit deny overwrite Allow everywhere
+- An explicit Deny overrides an Allow everywhere
 
 ## User
 
 - Identity to be identified in AWS account
-- Tow types access:
+- Two types of access:
   - Programmatic
   - AWS management access
-- Once new user is created => new url to login into the account will be generated
+- Once a new user is created => a new URL to log in to the account will be generated
 
 ## Group
 
@@ -25,16 +25,16 @@
 ## Role
 
 - Is an IAM entity that defines a set of permissions for making AWS service request
-- Ex: give access to EC2 full access to S3
+- Ex: give EC2 full access to S3
 
 ## Principal
 
-An entity that can perform action or access a service (an IAM user, a role session, a federated user, or an AWS service)
+An entity that can perform actions or access a service (an IAM user, a role session, a federated user, or an AWS service)
 
 ## Policy
 
-- To assign a permission to a users, group, or resource we create a policy, which is a document which explicitly lists permissions (the actions)
-- **Identity based policy:** attached to IAM user, group, or role define their allocated permissions
+- To assign permissions to users, groups, or resources we create a policy, which is a document which explicitly lists permissions (the actions)
+- **Identity based policy:** attached to an IAM user, group, or role to define their allocated permissions
 
 ```json
   {
@@ -83,16 +83,16 @@ An entity that can perform action or access a service (an IAM user, a role sessi
 
 ### Access Keys
 
-- Allows programmatically access to AWS
+- Allows programmatic access to AWS
 - Contains
   - Access Key ID
   - Secret Access Key
-- A user can have only ***two*** access key
+- A user can have only ***two*** access keys
 
 ### Multi-Factor Authentication
 
-- User to turn it on, administrator can not enable it
-- Administrator can restrict access for example to user that only have MFA
+- User to turn it on, administrator cannot enable it
+- Administrator can restrict access for example to users that only have MFA
 
 ## Monitoring
 

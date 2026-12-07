@@ -1,19 +1,19 @@
 # Dataflow
 
-- Fully managed service for executing Apache Beam pipelines within GCP  
+- Fully managed service for executing Apache Beam pipelines within GCP
 - Allows code optimization
-- Dynamic workload re-balancing (straggler problem)
-- Autoscaling (more or less workers)
+- Dynamic workload rebalancing (straggler problem)
+- Autoscaling (more or fewer workers)
 - Is serverless and NoOps
 - Designed to be low maintenance
-- Pipelines are regional based
-- Integrates with other tools like Bigquery, pub/sub using connectors
+- Pipelines are regional
+- Integrates with other tools like BigQuery and Pub/Sub using connectors
 - Best practices:
-  - Handles errors
+  - Handle errors
     - Gracefully catch errors using **Try-Catch** blocks
-    - Output errors to **PCollection** and set the collector for the later analysis
+    - Output errors to a **PCollection** and set the collector for later analysis
     - Think about it as **recycling** the **bad** data
-  - **How to update exiting code ?**
+  - **How to update existing code?**
 - Window
   - Global
   - Fixed
@@ -22,13 +22,13 @@
 
 ## IAM
 
-- Three check are performed when a job is submitted to Dataflow
+- Three checks are performed when a job is submitted to Dataflow
   - User role with IAM
     - Dataflow Viewer
     - Dataflow Developer
     - Dataflow Admin
   - Dataflow Service Account
-    - Interact between your project and Dataflow
+    - Interacts between your project and Dataflow
     - Used for user creation and monitoring
     - Assigned the Dataflow Service Agent role
   - Controller Service Account
@@ -45,16 +45,16 @@
 ## Security
 
 - Data locality
-- Sharded VPC
+- Shared VPC
 - Private IPs
 - CMEK
 
 ## Beam best practices
 
-- Use schema
-- Handling un-processed data
+- Use schemas
+- Handling unprocessed data
 - Error handling
 - AutoValue code generation
-- Json data handling
-- Utilize DoFn function
+- JSON data handling
+- Utilize DoFn functions
 - Pipeline optimizes

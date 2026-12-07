@@ -15,11 +15,11 @@
 
 ## Amazon Kendra
 
-- Allows to create an intelligent **search service** powered by machine learning
+- Allows you to create an intelligent **search service** powered by machine learning
 
-## Amazon Forcast
+## Amazon Forecast
 
-- Is a time-series forcasting service that uses machine learning and is build to give an important business insights
+- Is a time-series forecasting service that uses machine learning and is built to give important business insights
 
 ## Fraud Detector
 
@@ -27,12 +27,12 @@
 
 ## Amazon Transcribe
 
-- Concert speech to text automatically
+- Convert speech to text automatically
 - You can use this service to generate subtitles on the fly
 
 ## Amazon Polly
 
-- Turns text into lifelike speech and allows to create applications that talk to and interact with you using a variety
+- Turns text into lifelike speech and allows you to create applications that talk to and interact with you using a variety
   of languages and accents
 - The opposite of Transcribe
 
@@ -42,18 +42,17 @@
 
 ## Rekognition
 
-- Recognition of images and videos using deep learning and neural network
+- Recognition of images and videos using deep learning and neural networks
 - Find objects, people, text, scenes in images and videos using ML
 
 ## SageMaker
 
 - Fully managed service for developers / data scientists to build ML models
 - Components
-  - Ground truth
+  - Ground Truth
   - Notebook
   - Training
   - Inference
-
 - Deployment types
   - Online usage
   - Offline usage
@@ -62,9 +61,9 @@
   - Create an endpoint configuration
   - Create an endpoint
 
-## Amazon translate
+## Amazon Translate
 
-- Allows to translate from one language to another
+- Allows you to translate from one language to another
 
 ## Amazon Personalize
 
