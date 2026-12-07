@@ -1,0 +1,9 @@
+{
+  "label": "Big Data",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "Learn big data foundations, storage formats, processing engines, streaming platforms, lakehouse tables, query systems, and governance practices.",
+    "slug": "/data"
+  }
+}
