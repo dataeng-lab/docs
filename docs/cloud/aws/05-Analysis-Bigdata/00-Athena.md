@@ -8,7 +8,7 @@
   - JSON
   - Parquet (columnar, splittable)
   - ORC (columnar, splittable)
-  - Avro (columnar, splittable)
+  - Avro (row-based, splittable)
   - XML
 - Pricing: fixed amount per TB of data scanned
 - Structured, semi-structured and unstructured data

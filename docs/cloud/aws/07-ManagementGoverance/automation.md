@@ -8,7 +8,7 @@
 - **Parameters**
   - Inputs that are allowed to be passed at runtime
 - **Mappings**
-  - A lookup table (e.g. IAM by region)
+  - A lookup table (e.g. AMI by region)
 - **Conditions**
   - Whether resources are created or properties are assigned
 

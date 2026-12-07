@@ -20,7 +20,7 @@
 
 ## Pull
 
-- Subscriber must send an ack to the topic.
+- Subscriber must send an ack to the subscription.
 - Messages are stored up to 7 days.
 
 ## Push

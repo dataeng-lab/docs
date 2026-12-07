@@ -8,7 +8,7 @@
 - Create a cluster:
 
   ```bash
-  gcloud dataproc create cluster [cluster_name] --zone [zone_name]
+  gcloud dataproc clusters create [cluster_name] --zone [zone_name]
   ```
 
 - Available connectors:

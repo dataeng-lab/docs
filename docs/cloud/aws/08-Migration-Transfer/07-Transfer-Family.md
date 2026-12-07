@@ -4,5 +4,5 @@
 - It supports:
   - File Transfer Protocol (FTP)
   - File Transfer Protocol over SSL (FTPS)
-  - Secure Transfer Protocol (SFTP)
+  - SSH File Transfer Protocol (SFTP)
 - Managed infrastructure, Scalable, Reliable, Highly Available (multi-AZ)

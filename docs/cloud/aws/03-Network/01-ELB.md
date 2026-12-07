@@ -38,7 +38,7 @@
 - X-Forwarded-Port: get the port
 - X-Forwarded-Proto: get the protocol
 
-### Registration Delay
+### Deregistration Delay
 
 - Allows load balancer to keep existing connections open if the EC2 instances are de-registered or become unhealthy
 
