@@ -41,13 +41,7 @@ is nearly always the better choice:
 
 A RAG system is two pipelines that share an index:
 
-```text
-Indexing (offline, batch or streaming)
-  sources → extract → clean → chunk → enrich metadata → embed → upsert into index
-
-Retrieval (online, per question)
-  question → rewrite → embed → hybrid search + permission filter → re-rank → prompt → answer + citations
-```
+![Indexing pipeline (offline): sources, extract and clean, chunk, enrich metadata, embed chunks, into a vector and keyword index. Retrieval pipeline (online): question, rewrite, embed, hybrid search with permission filter against the index, re-rank, prompt and LLM, answer with citations](./img/rag-pipeline.excalidraw.svg)
 
 The indexing pipeline is a data pipeline in every sense: it has sources, schedules, incremental loads,
 failures and data quality issues. It's also where most RAG quality problems come from.
