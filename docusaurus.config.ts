@@ -75,8 +75,9 @@ const config: Config = {
     navbar: {
       //title: 'DataEngLab',
       logo: {
-        alt: 'dataeng docs logo',
-        src: 'img/logo-dataenglab.png',
+        alt: 'DataEngLab',
+        src: 'img/dataenglab-logo.png',
+        srcDark: 'img/dataenglab-logo-dark.png',
       },
       items: [
         {

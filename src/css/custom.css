@@ -1,19 +1,19 @@
 /**
  * Global styles for DataEngLab.
- * Palette is taken from the logo: blue (primary) + green (accent).
+ * Palette is taken from the logo: purple (primary) + violet (accent).
  */
 
 :root {
   /* Brand */
-  --ifm-color-primary: #2563b0;
-  --ifm-color-primary-dark: #2159a0;
-  --ifm-color-primary-darker: #1f5496;
-  --ifm-color-primary-darkest: #1a457b;
-  --ifm-color-primary-light: #2e6fc2;
-  --ifm-color-primary-lighter: #3a77c5;
-  --ifm-color-primary-lightest: #5289cd;
-  --del-accent: #1fa654;
-  --del-accent-soft: rgba(31, 166, 84, 0.12);
+  --ifm-color-primary: #6d5ef5;
+  --ifm-color-primary-dark: #503ef3;
+  --ifm-color-primary-darker: #422ef2;
+  --ifm-color-primary-darkest: #2a17d9;
+  --ifm-color-primary-light: #8a7ef7;
+  --ifm-color-primary-lighter: #988ef8;
+  --ifm-color-primary-lightest: #c4befb;
+  --del-accent: #9333ea;
+  --del-accent-soft: rgba(147, 51, 234, 0.1);
 
   /* Typography */
   --ifm-font-family-base: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
@@ -33,21 +33,21 @@
   --ifm-global-radius: 8px;
   --ifm-code-border-radius: 6px;
   --ifm-menu-link-padding-vertical: 0.4rem;
-  --del-code-inline-bg: rgba(37, 99, 176, 0.08);
+  --del-code-inline-bg: rgba(109, 94, 245, 0.08);
   --del-border: rgba(15, 23, 42, 0.1);
-  --docusaurus-highlighted-code-line-bg: rgba(37, 99, 176, 0.1);
+  --docusaurus-highlighted-code-line-bg: rgba(109, 94, 245, 0.1);
 }
 
 [data-theme='dark'] {
-  --ifm-color-primary: #5b9cf0;
-  --ifm-color-primary-dark: #4a91ee;
-  --ifm-color-primary-darker: #3d89ed;
-  --ifm-color-primary-darkest: #1b6fdc;
-  --ifm-color-primary-light: #73abf2;
-  --ifm-color-primary-lighter: #80b3f3;
-  --ifm-color-primary-lightest: #a3c8f6;
-  --del-accent: #3ddc84;
-  --del-accent-soft: rgba(61, 220, 132, 0.12);
+  --ifm-color-primary: #9d92ff;
+  --ifm-color-primary-dark: #8b7fff;
+  --ifm-color-primary-darker: #8174fc;
+  --ifm-color-primary-darkest: #6656f5;
+  --ifm-color-primary-light: #aea5ff;
+  --ifm-color-primary-lighter: #b8b0ff;
+  --ifm-color-primary-lightest: #cfc9ff;
+  --del-accent: #c084fc;
+  --del-accent-soft: rgba(192, 132, 252, 0.12);
 
   --ifm-background-color: #0f1720;
   --ifm-background-surface-color: #131c27;
@@ -55,9 +55,9 @@
   --ifm-navbar-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
   --ifm-toc-border-color: rgba(255, 255, 255, 0.08);
   --ifm-table-border-color: rgba(255, 255, 255, 0.1);
-  --del-code-inline-bg: rgba(91, 156, 240, 0.14);
+  --del-code-inline-bg: rgba(157, 146, 255, 0.14);
   --del-border: rgba(255, 255, 255, 0.1);
-  --docusaurus-highlighted-code-line-bg: rgba(91, 156, 240, 0.18);
+  --docusaurus-highlighted-code-line-bg: rgba(157, 146, 255, 0.18);
 }
 
 /* ---------- Navbar ---------- */
@@ -244,7 +244,7 @@ article .card {
 
 article .card:hover {
   border-color: var(--ifm-color-primary);
-  box-shadow: 0 6px 20px rgba(37, 99, 176, 0.12);
+  box-shadow: 0 6px 20px rgba(109, 94, 245, 0.12);
   transform: translateY(-2px);
 }
 
