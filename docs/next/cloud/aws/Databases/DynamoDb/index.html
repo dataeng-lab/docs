@@ -10,8 +10,8 @@
 
 
 <link rel="search" type="application/opensearchdescription+xml" title="DataEngLab Docs" href="/opensearch.xml"><link rel="stylesheet" href="/assets/css/styles.9b1e3385.css">
-<script src="/assets/js/runtime~main.6fdaf02f.js" defer="defer"></script>
-<script src="/assets/js/main.d39e6fd7.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.eafd394e.js" defer="defer"></script>
+<script src="/assets/js/main.b8959ead.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -22,9 +22,9 @@
 <li class="">Fully managed service</li>
 <li class="">Is made of tables (no need to create databases)</li>
 <li class="">Each table must have a primary key (decided at creation time)</li>
-<li class="">Each table can have an infinite items (rows)</li>
-<li class="">Each item have <strong>attributes</strong> (can be added over time, can be null)</li>
-<li class="">Maximum size of item is <strong>400KB</strong></li>
+<li class="">Each table can have an infinite number of items (rows)</li>
+<li class="">Each item has <strong>attributes</strong> (can be added over time, can be null)</li>
+<li class="">Maximum size of item is <strong>400 KB</strong></li>
 <li class="">Supported data types:<!-- -->
 <ul>
 <li class=""><strong>Scalar types:</strong> String, Number, Binary, Boolean, Null</li>
@@ -63,19 +63,20 @@
 <p>Binary Large Object (BLOB) =&gt; Store in S3 &amp; metadata in DynamoDB</p>
 </li>
 <li class="">
-<p>When you create table in DynamoDB you must provide:</p>
-</li>
-</ul>
-<ol>
+<p>When you create a table in DynamoDB, you must provide:</p>
+<ul>
 <li class=""><strong>Read Capacity Units:</strong> throughput for reads<!-- -->
 <ul>
-<li class="">How we compute it ?</li>
-<li class=""><strong>Once write capacity unit:</strong> represents one write per second for an item up to 1KB in size</li>
+<li class="">How do we compute it?</li>
 </ul>
 </li>
-</ol>
+<li class=""><strong>Write Capacity Units:</strong> throughput for writes<!-- -->
 <ul>
-<li class=""><strong>Write Capacity Units:</strong> throughput for writes</li>
+<li class=""><strong>One write capacity unit:</strong> represents one write per second for an item up to 1 KB in size</li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="partitions">Partitions<a href="#partitions" class="hash-link" aria-label="Direct link to Partitions" title="Direct link to Partitions" translate="no">​</a></h2>
 <ul>
@@ -86,17 +87,14 @@
 <p>Each partition:</p>
 <ul>
 <li class="">Max of <em><strong>3000 RCU / 1000 WCU</strong></em></li>
-<li class="">Max of *<strong>10GB</strong></li>
+<li class="">Max of <em><strong>10 GB</strong></em></li>
 </ul>
 </li>
 <li class="">
 <p>To compute the number of partitions:</p>
 <ul>
-<li class="">By capacity =&gt; <code>(TOTAL RCU / 3000) + (TOTAL WCU / 1000)</code>
-<ul>
-<li class="">By size =&gt; <code>(TOTAL table size / 10 BG)</code></li>
-</ul>
-</li>
+<li class="">By capacity =&gt; <code>(TOTAL RCU / 3000) + (TOTAL WCU / 1000)</code></li>
+<li class="">By size =&gt; <code>(TOTAL table size / 10 GB)</code></li>
 <li class="">Total partitions = <code>CEILING(MAX(Capacity, Size))</code></li>
 </ul>
 </li>

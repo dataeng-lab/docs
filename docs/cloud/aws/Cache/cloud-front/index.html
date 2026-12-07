@@ -10,8 +10,8 @@
 
 
 <link rel="search" type="application/opensearchdescription+xml" title="DataEngLab Docs" href="/opensearch.xml"><link rel="stylesheet" href="/assets/css/styles.9b1e3385.css">
-<script src="/assets/js/runtime~main.6fdaf02f.js" defer="defer"></script>
-<script src="/assets/js/main.d39e6fd7.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.eafd394e.js" defer="defer"></script>
+<script src="/assets/js/main.b8959ead.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -31,11 +31,11 @@
 <li class="">Application Load Balancer</li>
 <li class="">EC2 instance</li>
 <li class="">S3 website (must first enable the bucket as a static S3 website)</li>
-<li class="">Any Http backend</li>
+<li class="">Any HTTP backend</li>
 </ul>
 </li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="cloudfront-vs-s3-cross-region-replication">CloudFront vs S3 Cross Region Replication<a href="#cloudfront-vs-s3-cross-region-replication" class="hash-link" aria-label="Direct link to CloudFront vs S3 Cross Region Replication" title="Direct link to CloudFront vs S3 Cross Region Replication" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="cloudfront-vs-s3-cross-region-replication">CloudFront vs S3 Cross-Region Replication<a href="#cloudfront-vs-s3-cross-region-replication" class="hash-link" aria-label="Direct link to CloudFront vs S3 Cross-Region Replication" title="Direct link to CloudFront vs S3 Cross-Region Replication" translate="no">​</a></h2>
 <ul>
 <li class="">CloudFront<!-- -->
 <ul>
@@ -44,12 +44,12 @@
 <li class="">Great for static content that must be available everywhere</li>
 </ul>
 </li>
-<li class="">S3 Cross Region Replication<!-- -->
+<li class="">S3 Cross-Region Replication<!-- -->
 <ul>
-<li class="">Must be setup for each region you want replication to happen</li>
+<li class="">Must be set up for each region you want replication to happen</li>
 <li class="">Files are updated in near real-time</li>
-<li class="">Read only</li>
-<li class="">Great for dynamic content that needs to be available at low-latency in few regions</li>
+<li class="">Read-only</li>
+<li class="">Great for dynamic content that needs to be available at low latency in a few regions</li>
 </ul>
 </li>
 </ul>
@@ -68,8 +68,8 @@
 <ul>
 <li class="">In case you update the back-end origin, CloudFront doesn&#x27;t know about it and will only get the refreshed content after
 the TTL has expired</li>
-<li class="">However, you can force an entire or partial cache refresh (tus bypassing the TTL) by performing a CloudFront invalidation</li>
-<li class="">You can in validate all files (<em>) or a special path (/pathname/</em>)</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/versioned_docs/version-1.4/cloud/aws/10-Cache/cloud-front.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/cloud/aws/Cache/cache"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Caching</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/docs/cloud/aws/Cache/global-accelerator"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Global Accelerator</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#origins" class="table-of-contents__link toc-highlight">Origins</a></li><li><a href="#cloudfront-vs-s3-cross-region-replication" class="table-of-contents__link toc-highlight">CloudFront vs S3 Cross Region Replication</a></li><li><a href="#pricing" class="table-of-contents__link toc-highlight">Pricing</a></li><li><a href="#cache-invalidation" class="table-of-contents__link toc-highlight">Cache Invalidation</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Community</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://stackoverflow.com/questions/tagged/docusaurus" target="_blank" rel="noopener noreferrer" class="footer__link-item">Stack Overflow<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://discordapp.com/invite/docusaurus" target="_blank" rel="noopener noreferrer" class="footer__link-item">Discord<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://x.com/docusaurus" target="_blank" rel="noopener noreferrer" class="footer__link-item">X<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://dataenglab.com/community/blog/" target="_blank" rel="noopener noreferrer" class="footer__link-item">Blog</a></li><li class="footer__item"><a href="https://github.com/dataeng-lab/docs.git" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 DataEngLab.</div></div></div></footer></div>
+<li class="">However, you can force an entire or partial cache refresh (thus bypassing the TTL) by performing a CloudFront invalidation</li>
+<li class="">You can invalidate all files (<code>*</code>) or a special path (<code>/pathname/*</code>)</li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/versioned_docs/version-1.4/cloud/aws/10-Cache/cloud-front.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/cloud/aws/Cache/cache"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Caching</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/docs/cloud/aws/Cache/global-accelerator"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Global Accelerator</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#origins" class="table-of-contents__link toc-highlight">Origins</a></li><li><a href="#cloudfront-vs-s3-cross-region-replication" class="table-of-contents__link toc-highlight">CloudFront vs S3 Cross-Region Replication</a></li><li><a href="#pricing" class="table-of-contents__link toc-highlight">Pricing</a></li><li><a href="#cache-invalidation" class="table-of-contents__link toc-highlight">Cache Invalidation</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Community</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://stackoverflow.com/questions/tagged/docusaurus" target="_blank" rel="noopener noreferrer" class="footer__link-item">Stack Overflow<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://discordapp.com/invite/docusaurus" target="_blank" rel="noopener noreferrer" class="footer__link-item">Discord<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://x.com/docusaurus" target="_blank" rel="noopener noreferrer" class="footer__link-item">X<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://dataenglab.com/community/blog/" target="_blank" rel="noopener noreferrer" class="footer__link-item">Blog</a></li><li class="footer__item"><a href="https://github.com/dataeng-lab/docs.git" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 DataEngLab.</div></div></div></footer></div>
 </body>
 </html>

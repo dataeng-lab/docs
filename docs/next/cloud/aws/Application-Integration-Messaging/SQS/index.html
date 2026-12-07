@@ -10,8 +10,8 @@
 
 
 <link rel="search" type="application/opensearchdescription+xml" title="DataEngLab Docs" href="/opensearch.xml"><link rel="stylesheet" href="/assets/css/styles.9b1e3385.css">
-<script src="/assets/js/runtime~main.6fdaf02f.js" defer="defer"></script>
-<script src="/assets/js/main.d39e6fd7.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.eafd394e.js" defer="defer"></script>
+<script src="/assets/js/main.b8959ead.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -23,14 +23,14 @@
 <li class="">Fully managed (Serverless)</li>
 <li class="">Scales from 1 message per second to 10,000s per second</li>
 <li class="">No limit to how many messages can be in the queue</li>
-<li class="">Low latency (&lt; 10 ms on publish and receive)</li>
+<li class="">Low latency (<code>&lt; 10 ms</code> on publish and receive)</li>
 <li class="">Horizontal scaling in terms of number of consumers</li>
 <li class="">Can have duplicate messages (at least once delivery, occasionally)</li>
-<li class="">Can have out of order messages (the best effort ordering)</li>
+<li class="">Can have out of order messages (best-effort ordering)</li>
 <li class="">Delivery delay: 0 to 15 minutes</li>
-<li class="">Limitation of <strong><em>256KB</em></strong> per message sent</li>
-<li class="">Message are encrypted by default in transit, <strong><em>but not</em></strong> at rest</li>
-<li class="">Default retention of messages: <em><strong>1 minutes, to 14 days</strong></em> default 4 days</li>
+<li class="">Limitation of <strong><em>256 KB</em></strong> per message sent</li>
+<li class="">Messages are encrypted by default in transit, <strong><em>but not</em></strong> at rest</li>
+<li class="">Default retention of messages: <em><strong>1 minute to 14 days</strong></em>, default 4 days</li>
 <li class="">Long Polling<!-- -->
 <ul>
 <li class="">When a consumer requests messages from the queue, it can optionally <strong>wait</strong> for messages to arrive if there are none in the queue</li>
@@ -44,14 +44,14 @@ By default, its value is zero which means it is using Short polling. If it is se
 <ul>
 <li class="">Standard:<!-- -->
 <ul>
-<li class="">at-least-one delivery</li>
+<li class="">at-least-once delivery</li>
 <li class="">Best effort ordering: occasionally messages may be delivered in order different from which they were sent</li>
 </ul>
 </li>
 <li class="">FIFO<!-- -->
 <ul>
-<li class="">Messages are processed exactly one in the exact order that they were sent</li>
-<li class="">Support only 300 messages per seconds</li>
+<li class="">Messages are processed exactly once in the exact order that they were sent</li>
+<li class="">Support only 300 messages per second</li>
 </ul>
 </li>
 </ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/docs/cloud/aws/06-Application-Integration-Messaging/00-SQS.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/next/cloud/aws/Analysis-Bigdata/QuickSight"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">QuickSight</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/docs/next/cloud/aws/Application-Integration-Messaging/SNS"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Simple Notification Service (SNS)</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#dead-letter-queues" class="table-of-contents__link toc-highlight">Dead Letter Queues</a></li><li><a href="#standard-and-fifo" class="table-of-contents__link toc-highlight">Standard and FIFO</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Community</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://stackoverflow.com/questions/tagged/docusaurus" target="_blank" rel="noopener noreferrer" class="footer__link-item">Stack Overflow<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://discordapp.com/invite/docusaurus" target="_blank" rel="noopener noreferrer" class="footer__link-item">Discord<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://x.com/docusaurus" target="_blank" rel="noopener noreferrer" class="footer__link-item">X<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://dataenglab.com/community/blog/" target="_blank" rel="noopener noreferrer" class="footer__link-item">Blog</a></li><li class="footer__item"><a href="https://github.com/dataeng-lab/docs.git" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 DataEngLab.</div></div></div></footer></div>

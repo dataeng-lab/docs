@@ -10,8 +10,8 @@
 
 
 <link rel="search" type="application/opensearchdescription+xml" title="DataEngLab Docs" href="/opensearch.xml"><link rel="stylesheet" href="/assets/css/styles.9b1e3385.css">
-<script src="/assets/js/runtime~main.6fdaf02f.js" defer="defer"></script>
-<script src="/assets/js/main.d39e6fd7.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.eafd394e.js" defer="defer"></script>
+<script src="/assets/js/main.b8959ead.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -26,18 +26,18 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="permission">Permission<a href="#permission" class="hash-link" aria-label="Direct link to Permission" title="Direct link to Permission" translate="no">​</a></h2>
 <ul>
 <li class="">It&#x27;s defined using JSON file</li>
-<li class="">Explicit deny overwrite Allow everywhere</li>
+<li class="">An explicit Deny overrides an Allow everywhere</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="user">User<a href="#user" class="hash-link" aria-label="Direct link to User" title="Direct link to User" translate="no">​</a></h2>
 <ul>
 <li class="">Identity to be identified in AWS account</li>
-<li class="">Tow types access:<!-- -->
+<li class="">Two types of access:<!-- -->
 <ul>
 <li class="">Programmatic</li>
 <li class="">AWS management access</li>
 </ul>
 </li>
-<li class="">Once new user is created =&gt; new url to login into the account will be generated</li>
+<li class="">Once a new user is created =&gt; a new URL to log in to the account will be generated</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="group">Group<a href="#group" class="hash-link" aria-label="Direct link to Group" title="Direct link to Group" translate="no">​</a></h2>
 <ul>
@@ -46,14 +46,14 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="role">Role<a href="#role" class="hash-link" aria-label="Direct link to Role" title="Direct link to Role" translate="no">​</a></h2>
 <ul>
 <li class="">Is an IAM entity that defines a set of permissions for making AWS service request</li>
-<li class="">Ex: give access to EC2 full access to S3</li>
+<li class="">Ex: give EC2 full access to S3</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="principal">Principal<a href="#principal" class="hash-link" aria-label="Direct link to Principal" title="Direct link to Principal" translate="no">​</a></h2>
-<p>An entity that can perform action or access a service (an IAM user, a role session, a federated user, or an AWS service)</p>
+<p>An entity that can perform actions or access a service (an IAM user, a role session, a federated user, or an AWS service)</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="policy">Policy<a href="#policy" class="hash-link" aria-label="Direct link to Policy" title="Direct link to Policy" translate="no">​</a></h2>
 <ul>
-<li class="">To assign a permission to a users, group, or resource we create a policy, which is a document which explicitly lists permissions (the actions)</li>
-<li class=""><strong>Identity based policy:</strong> attached to IAM user, group, or role define their allocated permissions</li>
+<li class="">To assign permissions to users, groups, or resources we create a policy, which is a document which explicitly lists permissions (the actions)</li>
+<li class=""><strong>Identity based policy:</strong> attached to an IAM user, group, or role to define their allocated permissions</li>
 </ul>
 <div class="language-json codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-json codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">&quot;Version&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;2012-10-17&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token property" style="color:#36acaa">&quot;Statement&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">[</span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">      </span><span class="token property" style="color:#36acaa">&quot;Effect&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;Allow&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">      </span><span class="token property" style="color:#36acaa">&quot;Action&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">[</span><span class="token string" style="color:#e3116c">&quot;s3:GetObject&quot;</span><span class="token punctuation" style="color:#393A34">]</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">      </span><span class="token property" style="color:#36acaa">&quot;Resource&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token punctuation" style="color:#393A34">[</span><span class="token string" style="color:#e3116c">&quot;arn:aws:s3:::my-bucket/*&quot;</span><span class="token punctuation" style="color:#393A34">]</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token punctuation" style="color:#393A34">}</span><span class="token punctuation" style="color:#393A34">]</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token punctuation" style="color:#393A34">}</span><br></span></code></pre></div></div>
 <ul>
@@ -90,19 +90,19 @@
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="access-keys">Access Keys<a href="#access-keys" class="hash-link" aria-label="Direct link to Access Keys" title="Direct link to Access Keys" translate="no">​</a></h3>
 <ul>
-<li class="">Allows programmatically access to AWS</li>
+<li class="">Allows programmatic access to AWS</li>
 <li class="">Contains<!-- -->
 <ul>
 <li class="">Access Key ID</li>
 <li class="">Secret Access Key</li>
 </ul>
 </li>
-<li class="">A user can have only <em><strong>two</strong></em> access key</li>
+<li class="">A user can have only <em><strong>two</strong></em> access keys</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="multi-factor-authentication">Multi-Factor Authentication<a href="#multi-factor-authentication" class="hash-link" aria-label="Direct link to Multi-Factor Authentication" title="Direct link to Multi-Factor Authentication" translate="no">​</a></h3>
 <ul>
-<li class="">User to turn it on, administrator can not enable it</li>
-<li class="">Administrator can restrict access for example to user that only have MFA</li>
+<li class="">User to turn it on, administrator cannot enable it</li>
+<li class="">Administrator can restrict access for example to users that only have MFA</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="monitoring">Monitoring<a href="#monitoring" class="hash-link" aria-label="Direct link to Monitoring" title="Direct link to Monitoring" translate="no">​</a></h2>
 <ul>

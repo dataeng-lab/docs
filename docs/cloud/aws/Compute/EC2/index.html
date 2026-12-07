@@ -10,8 +10,8 @@
 
 
 <link rel="search" type="application/opensearchdescription+xml" title="DataEngLab Docs" href="/opensearch.xml"><link rel="stylesheet" href="/assets/css/styles.9b1e3385.css">
-<script src="/assets/js/runtime~main.6fdaf02f.js" defer="defer"></script>
-<script src="/assets/js/main.d39e6fd7.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.eafd394e.js" defer="defer"></script>
+<script src="/assets/js/main.b8959ead.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -27,7 +27,7 @@
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="instance-families">Instance families<a href="#instance-families" class="hash-link" aria-label="Direct link to Instance families" title="Direct link to Instance families" translate="no">​</a></h2>
 <ul>
-<li class=""><strong>General purpose:</strong> great for diversity of workloads such as web servers or code repositories<!-- -->
+<li class=""><strong>General purpose:</strong> great for a diversity of workloads such as web servers or code repositories<!-- -->
 <ul>
 <li class="">Balance between: memory, storage and networking</li>
 </ul>
@@ -37,12 +37,12 @@
 <li class=""><strong>Storage optimized:</strong> for storage intensive tasks that require high, sequential read and write access to large data sets on local storage</li>
 <li class=""><strong>Accelerated computing</strong></li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ec2-princing">EC2 Princing<a href="#ec2-princing" class="hash-link" aria-label="Direct link to EC2 Princing" title="Direct link to EC2 Princing" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ec2-pricing">EC2 Pricing<a href="#ec2-pricing" class="hash-link" aria-label="Direct link to EC2 Pricing" title="Direct link to EC2 Pricing" translate="no">​</a></h2>
 <ul>
 <li class=""><strong>On-demand</strong>
 <ul>
 <li class="">Low cost and flexibility of Amazon EC2 without any upfront payment or long-term commitment</li>
-<li class="">Good fot the short-term (test use cases)</li>
+<li class="">Good for the short-term (test use cases)</li>
 </ul>
 </li>
 <li class=""><strong>Reserved Instances (RI)</strong></li>
@@ -57,54 +57,54 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="instance-store-volume">Instance store volume<a href="#instance-store-volume" class="hash-link" aria-label="Direct link to Instance store volume" title="Direct link to Instance store volume" translate="no">​</a></h2>
 <ul>
 <li class="">Volume attached to EC2</li>
-<li class="">Offers some performance because is located in the same host as the instance</li>
-<li class="">It&#x27;s ephemeral, if the instance remove the storage is removed too</li>
+<li class="">Offers some performance because it is located in the same host as the instance</li>
+<li class="">It&#x27;s ephemeral: if the instance is removed, the storage is removed too</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="elastic-block-store-ebs">Elastic Block Store (EBS)<a href="#elastic-block-store-ebs" class="hash-link" aria-label="Direct link to Elastic Block Store (EBS)" title="Direct link to Elastic Block Store (EBS)" translate="no">​</a></h2>
 <ul>
 <li class="">A <strong>virtual hard drive</strong> in the cloud</li>
-<li class="">Create new volumes attach to EC2 instances</li>
+<li class="">Create new volumes to attach to EC2 instances</li>
 <li class="">Backup via snapshots</li>
 <li class="">Can be encrypted</li>
 <li class=""><strong>IOPS ??</strong></li>
 <li class=""><strong>Types ??</strong></li>
 <li class="">Size and the type can be changed without downtime</li>
-<li class="">Can be copied from zone to author one</li>
+<li class="">Can be copied from one zone to another</li>
 <li class=""><strong>Snapshot</strong>
 <ul>
 <li class="">Create backup of the volume</li>
 <li class="">Data is copied from EBS to S3, and they are <em><strong>replicated</strong></em></li>
 <li class="">Best practice: shutdown the instance before making the snapshot</li>
 <li class="">Can be private or public</li>
-<li class="">Stores only the difference between two <strong>successes!!</strong> snapshot</li>
+<li class="">Stores only the difference between two <strong>successive</strong> snapshots</li>
 </ul>
 </li>
 <li class=""><strong>Data Lifecycle Manager</strong>
 <ul>
-<li class="">Used to automate the creation of the snapshot</li>
+<li class="">Used to automate the creation of snapshots</li>
 </ul>
 </li>
 </ul>
 <p><img decoding="async" loading="lazy" alt="storage_ec2" src="/assets/images/storage_ec2-d37933c857237cdfe64c0afcda69378c.png" width="671" height="330" class="img_ev3q"></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="security-group-sg">Security Group (SG)<a href="#security-group-sg" class="hash-link" aria-label="Direct link to Security Group (SG)" title="Direct link to Security Group (SG)" translate="no">​</a></h2>
 <ul>
-<li class="">A maximum <strong>Five</strong> Security Group per <em><strong>Elastic Network Interface (ENI)</strong></em></li>
+<li class="">A maximum of <strong>Five</strong> Security Groups per <em><strong>Elastic Network Interface (ENI)</strong></em></li>
 <li class="">Two types of rules: <em><strong>Inbound</strong></em> and <em><strong>Outbound</strong></em></li>
 <li class=""><strong>Important</strong> the two rules have <em><strong>Hidden Rule</strong></em> which is <strong>Default Deny Rule</strong></li>
-<li class="">The traffic is stateful. We have juste to allow it in one direction</li>
+<li class="">The traffic is stateful. We just have to allow it in one direction</li>
 <li class="">Can reference another SG</li>
-<li class="">An SG can reference itself. Allow the services in the same groups to communicate between them</li>
+<li class="">An SG can reference itself. Allows the services in the same group to communicate with each other</li>
 <li class="">You can change the security groups for an instance when the instance is in the <strong>running</strong> or <strong>stopped</strong> state</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="user-data">User data<a href="#user-data" class="hash-link" aria-label="Direct link to User data" title="Direct link to User data" translate="no">​</a></h2>
 <ul>
-<li class="">It&#x27;s a boostrap script</li>
-<li class="">Uses th url: <strong><a href="http://169.254.169.254/latest/user-data" target="_blank" rel="noopener noreferrer" class="">http://169.254.169.254/latest/user-data</a></strong></li>
+<li class="">It&#x27;s a bootstrap script</li>
+<li class="">Uses the URL: <code>http://169.254.169.254/latest/user-data</code></li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="instance-metadata">Instance Metadata<a href="#instance-metadata" class="hash-link" aria-label="Direct link to Instance Metadata" title="Direct link to Instance Metadata" translate="no">​</a></h2>
 <ul>
 <li class="">Allows an application to get the information about the instance</li>
-<li class="">Uses th url: <strong><a href="http://169.254.169.254/latest/meta-data" target="_blank" rel="noopener noreferrer" class="">http://169.254.169.254/latest/meta-data</a></strong></li>
+<li class="">Uses the URL: <code>http://169.254.169.254/latest/meta-data</code></li>
 </ul>
 <p><img decoding="async" loading="lazy" alt="ec2_archi" src="/assets/images/ec2_archi-731675f63dd362bdbc6acc24d2e977df.png" width="781" height="745" class="img_ev3q"></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="auto-scaling">Auto-Scaling<a href="#auto-scaling" class="hash-link" aria-label="Direct link to Auto-Scaling" title="Direct link to Auto-Scaling" translate="no">​</a></h2>
@@ -116,9 +116,9 @@
 <ul>
 <li class=""><strong>Dynamic scaling</strong>
 <ul>
-<li class="">Target Tracking Scaling: Increase and decrease the current capacity of the group based on a <strong>Amazon CloudWatch metric and a target value</strong></li>
-<li class="">Step Scaling: increase and decrease based on a <strong>set</strong> of scaling adjustment</li>
-<li class="">Simple Scaling (Not recommended): increase and decrease based on a <strong>single</strong> scaling adjustment, with cooldown period between each scaling activity</li>
+<li class="">Target Tracking Scaling: Increase and decrease the current capacity of the group based on an <strong>Amazon CloudWatch metric and a target value</strong></li>
+<li class="">Step Scaling: increase and decrease based on a <strong>set</strong> of scaling adjustments</li>
+<li class="">Simple Scaling (Not recommended): increase and decrease based on a <strong>single</strong> scaling adjustment, with a cooldown period between each scaling activity</li>
 </ul>
 </li>
 <li class=""><strong>Scheduled scaling</strong>
@@ -143,31 +143,31 @@ your EC2 instances.</li>
 <li class="">Contains<!-- -->
 <ul>
 <li class="">Snapshots, permissions and block device mapping</li>
-<li class="">Best practice: Stop the image before creating the image</li>
+<li class="">Best practice: Stop the instance before creating the image</li>
 </ul>
 </li>
 <li class="">Can be:<!-- -->
 <ul>
 <li class="">Private</li>
 <li class="">Public</li>
-<li class="">We can add account to use the image</li>
+<li class="">We can add accounts to use the image</li>
 </ul>
 </li>
 <li class="">Advantage of using AMI<!-- -->
 <ul>
-<li class="">IAM pre-backing ??</li>
-<li class="">Immutable IAM ??</li>
+<li class="">AMI pre-baking ??</li>
+<li class="">Immutable AMI ??</li>
 </ul>
 </li>
 <li class="">Used when we need just static provisioning</li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="boostrap">Boostrap<a href="#boostrap" class="hash-link" aria-label="Direct link to Boostrap" title="Direct link to Boostrap" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="bootstrap">Bootstrap<a href="#bootstrap" class="hash-link" aria-label="Direct link to Bootstrap" title="Direct link to Bootstrap" translate="no">​</a></h2>
 <ul>
 <li class="">Give an EC2 instance a series of instructions to do (Customize an instance)</li>
 <li class="">We can use:<!-- -->
 <ul>
-<li class="">Bash (linux) powershell (windows) file</li>
-<li class="">Cloudinit file</li>
+<li class="">Bash (Linux) or PowerShell (Windows) file</li>
+<li class="">cloud-init file</li>
 </ul>
 </li>
 <li class="">Used to dynamically provision an instance</li>
@@ -175,11 +175,11 @@ your EC2 instances.</li>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="network">Network<a href="#network" class="hash-link" aria-label="Direct link to Network" title="Direct link to Network" translate="no">​</a></h2>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="elastic-ip">Elastic IP<a href="#elastic-ip" class="hash-link" aria-label="Direct link to Elastic IP" title="Direct link to Elastic IP" translate="no">​</a></h2>
 <ul>
-<li class="">Allows to allocate IP address to an instance</li>
-<li class="">You can only have 5 Elastic IP in the account (Ask AWS to increase the number)</li>
+<li class="">Allows you to allocate an IP address to an instance</li>
+<li class="">You can only have 5 Elastic IPs in the account (Ask AWS to increase the number)</li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="placements-group">Placements group<a href="#placements-group" class="hash-link" aria-label="Direct link to Placements group" title="Direct link to Placements group" translate="no">​</a></h2>
-<p>A way to logically grouping instances</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="placement-groups">Placement groups<a href="#placement-groups" class="hash-link" aria-label="Direct link to Placement groups" title="Direct link to Placement groups" translate="no">​</a></h2>
+<p>A way to logically group instances</p>
 <ul>
 <li class=""><strong>Cluster</strong>
 <ul>
@@ -190,29 +190,29 @@ your EC2 instances.</li>
 <li class=""><strong>Spread</strong>
 <ul>
 <li class="">Each instance is placed on a different rack</li>
-<li class="">When critical instances should be keep separate from each other</li>
-<li class="">You can spread a max 7 instances. Spreads can be multi-AZ</li>
+<li class="">When critical instances should be kept separate from each other</li>
+<li class="">You can spread a max of 7 instances. Spreads can be multi-AZ</li>
 </ul>
 </li>
 <li class=""><strong>Partition</strong>
 <ul>
 <li class="">Spread instances across partitions</li>
-<li class="">Each partition do not share the underlying hardware with each other (rack per partition)</li>
-<li class="">Well suite for large distributed and replicated workloads (Hadoop, Cassandra, Kafka)</li>
+<li class="">Each partition does not share the underlying hardware with each other (rack per partition)</li>
+<li class="">Well suited for large distributed and replicated workloads (Hadoop, Cassandra, Kafka)</li>
 </ul>
 </li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="eni-elastic-network-interface-ip-and-dns">ENI (Elastic Network Interface), IP, and DNS<a href="#eni-elastic-network-interface-ip-and-dns" class="hash-link" aria-label="Direct link to ENI (Elastic Network Interface), IP, and DNS" title="Direct link to ENI (Elastic Network Interface), IP, and DNS" translate="no">​</a></h3>
 <ul>
 <li class="">
-<p>For day-to-day networking (Which gives EC2 instance networking connectivity)</p>
+<p>For day-to-day networking (which gives EC2 instances networking connectivity)</p>
 </li>
 <li class="">
 <p>It provides</p>
 <ul>
 <li class="">Private IPv4 addresses (one primary private IPv4 and one or more secondary private IPv4)</li>
 <li class="">Public IPv4 address</li>
-<li class="">Many IPv6 address</li>
+<li class="">Many IPv6 addresses</li>
 <li class="">MAC address</li>
 <li class="">One or more Security Groups</li>
 </ul>
@@ -254,6 +254,6 @@ your EC2 instances.</li>
 <li class="">EC2 role</li>
 <li class="">SG</li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="outposts">Outposts<a href="#outposts" class="hash-link" aria-label="Direct link to Outposts" title="Direct link to Outposts" translate="no">​</a></h2></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/versioned_docs/version-1.4/cloud/aws/02-Compute/00-EC2.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/cloud/aws/Storage/FSx"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">FSx</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/docs/cloud/aws/Compute/Lambda"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">AWS Lambda</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#whats-ec2" class="table-of-contents__link toc-highlight">What&#39;s EC2</a></li><li><a href="#instance-families" class="table-of-contents__link toc-highlight">Instance families</a></li><li><a href="#ec2-princing" class="table-of-contents__link toc-highlight">EC2 Princing</a></li><li><a href="#instance-store-volume" class="table-of-contents__link toc-highlight">Instance store volume</a></li><li><a href="#elastic-block-store-ebs" class="table-of-contents__link toc-highlight">Elastic Block Store (EBS)</a></li><li><a href="#security-group-sg" class="table-of-contents__link toc-highlight">Security Group (SG)</a></li><li><a href="#user-data" class="table-of-contents__link toc-highlight">User data</a></li><li><a href="#instance-metadata" class="table-of-contents__link toc-highlight">Instance Metadata</a></li><li><a href="#auto-scaling" class="table-of-contents__link toc-highlight">Auto-Scaling</a></li><li><a href="#ami-amazon-machine-image" class="table-of-contents__link toc-highlight">AMI (Amazon Machine Image)</a></li><li><a href="#boostrap" class="table-of-contents__link toc-highlight">Boostrap</a></li><li><a href="#network" class="table-of-contents__link toc-highlight">Network</a></li><li><a href="#elastic-ip" class="table-of-contents__link toc-highlight">Elastic IP</a></li><li><a href="#placements-group" class="table-of-contents__link toc-highlight">Placements group</a><ul><li><a href="#eni-elastic-network-interface-ip-and-dns" class="table-of-contents__link toc-highlight">ENI (Elastic Network Interface), IP, and DNS</a></li><li><a href="#en-enhanced-network" class="table-of-contents__link toc-highlight">EN (Enhanced Network)</a></li><li><a href="#efa-elastic-fabric-adapter" class="table-of-contents__link toc-highlight">EFA (Elastic Fabric Adapter)</a></li></ul></li><li><a href="#launch-template" class="table-of-contents__link toc-highlight">Launch Template</a></li><li><a href="#outposts" class="table-of-contents__link toc-highlight">Outposts</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Community</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://stackoverflow.com/questions/tagged/docusaurus" target="_blank" rel="noopener noreferrer" class="footer__link-item">Stack Overflow<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://discordapp.com/invite/docusaurus" target="_blank" rel="noopener noreferrer" class="footer__link-item">Discord<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://x.com/docusaurus" target="_blank" rel="noopener noreferrer" class="footer__link-item">X<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://dataenglab.com/community/blog/" target="_blank" rel="noopener noreferrer" class="footer__link-item">Blog</a></li><li class="footer__item"><a href="https://github.com/dataeng-lab/docs.git" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 DataEngLab.</div></div></div></footer></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="outposts">Outposts<a href="#outposts" class="hash-link" aria-label="Direct link to Outposts" title="Direct link to Outposts" translate="no">​</a></h2></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/versioned_docs/version-1.4/cloud/aws/02-Compute/00-EC2.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/cloud/aws/Storage/FSx"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">FSx</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/docs/cloud/aws/Compute/Lambda"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">AWS Lambda</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#whats-ec2" class="table-of-contents__link toc-highlight">What&#39;s EC2</a></li><li><a href="#instance-families" class="table-of-contents__link toc-highlight">Instance families</a></li><li><a href="#ec2-pricing" class="table-of-contents__link toc-highlight">EC2 Pricing</a></li><li><a href="#instance-store-volume" class="table-of-contents__link toc-highlight">Instance store volume</a></li><li><a href="#elastic-block-store-ebs" class="table-of-contents__link toc-highlight">Elastic Block Store (EBS)</a></li><li><a href="#security-group-sg" class="table-of-contents__link toc-highlight">Security Group (SG)</a></li><li><a href="#user-data" class="table-of-contents__link toc-highlight">User data</a></li><li><a href="#instance-metadata" class="table-of-contents__link toc-highlight">Instance Metadata</a></li><li><a href="#auto-scaling" class="table-of-contents__link toc-highlight">Auto-Scaling</a></li><li><a href="#ami-amazon-machine-image" class="table-of-contents__link toc-highlight">AMI (Amazon Machine Image)</a></li><li><a href="#bootstrap" class="table-of-contents__link toc-highlight">Bootstrap</a></li><li><a href="#network" class="table-of-contents__link toc-highlight">Network</a></li><li><a href="#elastic-ip" class="table-of-contents__link toc-highlight">Elastic IP</a></li><li><a href="#placement-groups" class="table-of-contents__link toc-highlight">Placement groups</a><ul><li><a href="#eni-elastic-network-interface-ip-and-dns" class="table-of-contents__link toc-highlight">ENI (Elastic Network Interface), IP, and DNS</a></li><li><a href="#en-enhanced-network" class="table-of-contents__link toc-highlight">EN (Enhanced Network)</a></li><li><a href="#efa-elastic-fabric-adapter" class="table-of-contents__link toc-highlight">EFA (Elastic Fabric Adapter)</a></li></ul></li><li><a href="#launch-template" class="table-of-contents__link toc-highlight">Launch Template</a></li><li><a href="#outposts" class="table-of-contents__link toc-highlight">Outposts</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Community</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://stackoverflow.com/questions/tagged/docusaurus" target="_blank" rel="noopener noreferrer" class="footer__link-item">Stack Overflow<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://discordapp.com/invite/docusaurus" target="_blank" rel="noopener noreferrer" class="footer__link-item">Discord<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://x.com/docusaurus" target="_blank" rel="noopener noreferrer" class="footer__link-item">X<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://dataenglab.com/community/blog/" target="_blank" rel="noopener noreferrer" class="footer__link-item">Blog</a></li><li class="footer__item"><a href="https://github.com/dataeng-lab/docs.git" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 DataEngLab.</div></div></div></footer></div>
 </body>
 </html>
