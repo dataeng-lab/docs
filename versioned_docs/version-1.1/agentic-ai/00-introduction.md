@@ -1,0 +1,66 @@
+---
+sidebar_position: 0
+title: Agentic AI for Data Engineers
+---
+
+# Agentic AI for Data Engineers
+
+An **AI agent** is an application in which a large language model (LLM) decides what to do next: which tool to
+call, which query to run, whether it has enough information to answer. A chatbot answers from what it already
+knows. An agent acts, looks at the result, and acts again until the task is done.
+
+An agent can only be as good as the data and tools it gets, and that's where data engineers come in. Most of the
+hard work behind a reliable agent is familiar: ingesting and cleaning documents, keeping indexes in sync with
+their sources, exposing well-described tables, enforcing access rules, and monitoring what runs in production.
+What's new is that one consumer of your data is now a model that reads text, makes mistakes, and can be
+manipulated by the content it reads.
+
+## What changes for a data engineer
+
+| Area | Before | With agents |
+|---|---|---|
+| Consumers | Dashboards, analysts, ML models | Also LLMs that read data through tools and retrieval |
+| Data shapes | Tables, files, events | Also document chunks, embeddings, prompt and response logs, traces |
+| Metadata | Nice to have | Part of the prompt: a column description decides whether the agent writes the right query |
+| Access control | Per user or per service | Per user *through* an agent, which must never see more than that user |
+| Quality | Schema, freshness, volume | Also retrieval relevance and answer correctness |
+| Cost | Compute and storage | Also tokens, billed on every call |
+
+## The three jobs
+
+In practice, data engineers end up doing one or more of these:
+
+1. **Building data for AI.** RAG ingestion pipelines, vector indexes, and the datasets used to evaluate models
+   and agents.
+2. **Exposing the platform to agents.** Tools, MCP servers, semantic layers and read-only roles that let an
+   agent query the warehouse or the catalog without putting it at risk.
+3. **Using LLMs inside pipelines.** Classification, extraction and enrichment steps that run in Spark or
+   Airflow like any other transformation, with the same expectations on idempotency, cost and data quality.
+
+You'll probably also use coding agents to write and review pipeline code. That's a different topic and isn't
+covered here.
+
+## How this section is organised
+
+1. **[LLM essentials](./01-llm-essentials.md)**: tokens, context windows, structured output, cost. The
+   vocabulary for everything else.
+2. **[Embeddings and vector search](./02-embeddings-and-vector-search.md)**: how semantic search works and
+   where to store vectors.
+3. **[RAG pipelines](./03-rag-pipelines.md)**: the ingestion and retrieval pipeline behind most AI assistants.
+4. **[Agents and tool use](./04-agents-and-tool-use.md)**: the agent loop, tool design, memory, and when a
+   plain workflow is the better choice.
+5. **[Model Context Protocol](./05-model-context-protocol.md)**: the standard way to plug data sources and
+   tools into agents.
+6. **[Agents on the data platform](./06-agents-on-the-data-platform.md)**: text-to-SQL, semantic layers and
+   guardrails on the warehouse.
+7. **[LLMs in data pipelines](./07-llms-in-data-pipelines.md)**: using a model as a batch transformation step.
+8. **[Evaluation and observability](./08-evaluation-and-observability.md)**: testing non-deterministic
+   systems and tracing them in production.
+9. **[Security and governance](./09-security-and-governance.md)**: prompt injection, permissions, PII, audit.
+10. **[Machine learning background](./10-machine-learning-background.md)**: the classic ML concepts (features,
+    leakage, drift) that still apply.
+
+:::note
+These pages explain concepts and engineering decisions. They aren't a step-by-step course and they don't teach
+a particular framework. Agent frameworks change every few months; the data problems underneath them don't.
+:::
