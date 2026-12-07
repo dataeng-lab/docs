@@ -1,4 +1,4 @@
-# Cloud data Fusion
+# Cloud Data Fusion
 
 - Fully managed
 - Quick building and managing of pipelines

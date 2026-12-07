@@ -1,23 +1,25 @@
 # Dataproc
 
-- Deploy On demand, managed Hadoop, Spark cluster
-- Connectors to Google services are already added (reduce administrator work)
-- Other ecosystem tools can be instated via **initialization**
-  - Initialize action: install tools like Kafka by given the location of the bucket and when cluster starts, it'll install the tool
-  - Bucket location: ```gsutil ls gs://dataproc-initialization-actions```
+- Deploys on-demand, managed Hadoop and Spark clusters
+- Connectors to Google services are already added (reduces administrator work)
+- Other ecosystem tools can be installed via **initialization**
+  - Initialization action: install tools like Kafka by giving the location of the bucket; when the cluster starts, it installs the tool
+  - Bucket location: `gsutil ls gs://dataproc-initialization-actions`
 - Create a cluster:
 
-  ```gcloud dataproc create cluster [cluster_name] --zone [zone_name]```
+  ```bash
+  gcloud dataproc clusters create [cluster_name] --zone [zone_name]
+  ```
 
 - Available connectors:
-  - Spark, Hadoop ``<=>`` Bigquery, CloudStorage, Bigtable
-- Preemptive nodes (VMs)
-  - Excellent low cost worker nodes
-  - Dataproc manages entire leave/join process
+  - Spark, Hadoop `<=>` BigQuery, Cloud Storage, Bigtable
+- Preemptible nodes (VMs)
+  - Excellent low-cost worker nodes
+  - Dataproc manages the entire leave/join process
 - Access cluster
-  - Master node is in the same zone from where gcloud is running ```ssh [master-node-name]```
-  - ```gcloud compute ssh [master-node-name] --zone [zone_name]```
-- Access via Web GUI
+  - Master node is in the same zone from where gcloud is running `ssh [master-node-name]`
+  - `gcloud compute ssh [master-node-name] --zone [zone_name]`
+- Access via web GUI
   - Open firewall port to network
   - Use SOCKS proxy - does not expose firewall ports
 
@@ -25,11 +27,11 @@
 
 ## Connect to Dataproc
 
-- Open ssh tunel to service like yarn GUI ```gclould compute ssh ....```
-- Connect to vm:
-  - Generate ssh key using ```ssh key-gen ....```
+- Open an SSH tunnel to a service like the YARN GUI `gcloud compute ssh ....`
+- Connect to VM:
+  - Generate an SSH key using `ssh-keygen ....`
 - See: https://www.youtube.com/watch?v=6DD-vBdJJxk
 
 ## Monitoring and logs
 
-- Use Cloud logging and Cloud Monitoring
+- Use Cloud Logging and Cloud Monitoring

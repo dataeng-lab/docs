@@ -2,21 +2,20 @@
 
 ## SQL
 
-- Small table instead or larger ones (data denormalization)
-- Select with fields names instead of SELECT *
-- Use INNER JOIN instead of WHERE (Where creates more combinaison => more work)
+- Small tables instead of larger ones (data denormalization)
+- Select with field names instead of `SELECT *`
+- Use INNER JOIN instead of WHERE (WHERE creates more combinations => more work)
 - Do biggest join and filter per join
 - Filter early and big with WHERE
-- Partiton data (For BigQuery)
+- Partition data (for BigQuery)
   - Partition by ingest time
-  - Partition by specied data columns
+  - Partition by specified data columns
 - LIMIT does not affect performance
 
 ## Dataflow
 
-- Handles errors
+- Handle errors
   - Gracefully catch errors using **Try-Catch** blocks
-    - Output errors to **PCollection** and set the collector for the later analysis
-    - Think about it as **recyling** the **bad** data
-  - **How to update exiting code ?**
-  
+  - Output errors to a **PCollection** and set the collector for later analysis
+  - Think about it as **recycling** the **bad** data
+- **How to update existing code?**

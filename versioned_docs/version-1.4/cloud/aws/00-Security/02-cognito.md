@@ -1,8 +1,8 @@
 # Cognito
 
 - Decentralized managed way for authentication
-  - Sign-in, sing-up for you app
-  - Social identity provider Facebook,..
+  - Sign-in, sign-up for your app
+  - Social identity providers: Facebook, ...
 
 ## Components
 
@@ -15,7 +15,7 @@
     - Account confirmation
 
 - **Identity pools**
-  - Provides ***temporary AWS credentials*** to access services eg. S3, DynamoDB, ...
+  - Provides ***temporary AWS credentials*** to access services, e.g. S3, DynamoDB, ...
   - It is generated using SDK
 
 ## Cognito Workflow
@@ -36,7 +36,7 @@
   ![identity_pool](../Other/Cognito/identy_pool.PNG)
 
 - **Cognito Sync**
-  - Sync ***user data***  and ***preferences*** across devices with one line of code
+  - Sync ***user data*** and ***preferences*** across devices with one line of code
   - Uses:
     - **Push synchronization** to push updates and synchronize data
     - Simple Notification Service (SNS) to send notifications to all user devices when data in cloud changes

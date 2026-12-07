@@ -1,20 +1,20 @@
-- Azure cosmos
-  - Fully managed and serverless service  
+- Azure Cosmos DB
+  - Fully managed and serverless service
   - Globally distributed
-  - Used to store semi-structured data (schema less) 
+  - Used to store semi-structured data (schemaless)
   - Ability to replicate geographically
-  - Designed for: 
-    - Highly responsive application (real time)
+  - Designed for:
+    - Highly responsive applications (real time)
     - Multi-region
-  - Consistency ?? 
+  - Consistency ??
 
-## RDMS
+## RDBMS
+
 - Azure SQL
   - Store structured data
-  - PaaS (or sometimes called Database as Service)
+  - PaaS (sometimes called Database as a Service)
   - SQL query capabilities
   - High performance, reliable, fully managed and secure DB
-- DB for Postgresql
-- DB for Mysql
+- DB for PostgreSQL
+- DB for MySQL
 - DB for MariaDB
-

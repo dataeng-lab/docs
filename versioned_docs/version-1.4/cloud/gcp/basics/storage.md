@@ -4,7 +4,7 @@
 
 - Classes
   - Standard storage: hot data
-  - Nearline storage : once per month
+  - Nearline storage: once per month
   - Coldline storage: once every 90 days
   - Archive storage: once per year
 
@@ -23,8 +23,8 @@
 
 ## Cloud Bigtable
 
-- Is NoSQL Big data database service.
+- Is a NoSQL big data database service
 
-## When to use ?
+## When to use?
 
-![storage](../screenshots/archi/storage_comparaison.png) Source: [cloudskillsboost](https://www.cloudskillsboost.google)
+![Storage options comparison](../screenshots/archi/storage_comparaison.png) Source: [cloudskillsboost](https://www.cloudskillsboost.google)

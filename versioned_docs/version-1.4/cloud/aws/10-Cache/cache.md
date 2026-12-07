@@ -1,9 +1,9 @@
 # Caching
 
-## ElasticCache
+## ElastiCache
 
 - Managed service of Memcached and Redis
-- Helps reduce load of databases for read intensive workloads
+- Helps reduce load of databases for read-intensive workloads
 - Helps make your application stateless
 - **Memcached**
   - Simple database caching solution
@@ -18,19 +18,19 @@
   - Failover and Multi-AZ support
   - Supports backups
   - Data Durability using AOF persistence
-  - Supports Sets and Sorted Sets  
+  - Supports Sets and Sorted Sets
 
 ### Cache Security
 
 - Supports IAM Authentication for Redis
-- IMA policies on ElasticCache are only used for AWS API-level security
+- IAM policies on ElastiCache are only used for AWS API-level security
 - Redis AUTH
   - You can set a "password/token" when you create a Redis cluster
   - This is an extra level of security for your cache (on top of security group)
-  - Support SSL in flight encryption
+  - Supports SSL in-flight encryption
 - Memcached
-  - Support SASL-based authentication (advanced)
-  
+  - Supports SASL-based authentication (advanced)
+
 ## DynamoDB Accelerator (DAX)
 
 - Is a fully managed, highly available, in-memory cache for DynamoDB
