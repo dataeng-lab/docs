@@ -29,7 +29,7 @@ task_1 = BashOperator(
     bash_command='echo "Hello World from Task 1"',
     dag=dag)
 
-task_1 = BashOperator(
+task_2 = BashOperator(
     task_id='task_2',
     bash_command='echo "Hello World from Task 2"',
     dag=dag)

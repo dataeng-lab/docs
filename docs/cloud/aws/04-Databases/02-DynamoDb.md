@@ -31,8 +31,8 @@
 - When you create a table in DynamoDB, you must provide:
   - **Read Capacity Units:** throughput for reads
     - How do we compute it?
-    - **One write capacity unit:** represents one write per second for an item up to 1 KB in size
   - **Write Capacity Units:** throughput for writes
+    - **One write capacity unit:** represents one write per second for an item up to 1 KB in size
 
 ## Partitions
 

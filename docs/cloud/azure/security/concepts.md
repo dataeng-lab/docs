@@ -19,7 +19,7 @@
 
 - **Network Security Group**
   - Filters inbound and outbound traffic to and from Azure resources located in a VNet
-  - Filtering is controlled by roles
+  - Filtering is controlled by rules
   - Ability to have multiple inbound and outbound rules
 
 - **Application Security Group**

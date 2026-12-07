@@ -20,7 +20,7 @@
 - Fully managed service of Active Directory
 - Two components
   - Microsoft AD
-  - Connector AD
+  - AD Connector
 
 ## Compute Optimizer
 

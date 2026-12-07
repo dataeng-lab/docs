@@ -82,7 +82,7 @@
   - Command
 
     ```bash
-    bq extract 'projectid:dataset:table' gc://bucket_name/folder/object_name
+    bq extract 'projectid:dataset.table' gs://bucket_name/folder/object_name
     ```
 
 ## Monitor & Logging

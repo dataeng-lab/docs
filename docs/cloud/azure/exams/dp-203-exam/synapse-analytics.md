@@ -2,7 +2,7 @@
 
 - Brings together data warehousing and big data analytics
 - SQL Pools
-  - Uses MMP to query and run petabytes of data
+  - Uses MPP to query and run petabytes of data
   - Could have **dedicated** resources or **serverless**
 - Data Movement Service (DMS) coordinates and transports data between compute nodes as necessary
 - Supports three types of distributed tables:

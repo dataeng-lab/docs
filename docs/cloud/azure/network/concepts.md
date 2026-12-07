@@ -1,8 +1,8 @@
-- **VNP**
+- **VNet**
   - Designed for isolation, segmentation, communication, filtering, routing between resources
   - Composed of one or multiple subnets
   - Can reside only in one region
-  - To connect multiple VNP we use ***VNET peering*** or ***VNP Gateway***
+  - To connect multiple VNets we use ***VNET peering*** or ***VPN Gateway***
 
 - **VPN Gateway**
   - Connect to on-premise
