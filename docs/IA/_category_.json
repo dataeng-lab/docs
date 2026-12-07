@@ -1,9 +1,0 @@
-{
-  "label": "Agentic AI",
-  "position": 7,
-  "link": {
-    "type": "generated-index",
-    "description": "AI for data engineers, from the core concepts to agentic AI: the data platforms, tools and pipelines that models and AI agents depend on.",
-    "slug": "/agentic-ai"
-  }
-}

@@ -19,7 +19,7 @@ You can read it from start to finish, or jump straight to the topic you need tod
 | [Programming](./programming/) | SOLID, DRY, KISS and YAGNI, clean code, design patterns, clean architecture, functional programming, concurrency | write pipeline code that is readable, testable and easy to change |
 | [Cloud](./cloud/) | Core cloud concepts and the main services of AWS, Azure and Google Cloud for storage, compute, streaming and analytics | build and run data platforms on a cloud provider |
 | [Security](./security/) | Identity and access, cryptography, data protection, secrets management, platform security, governance and audit | protect data and pipelines, and meet compliance requirements |
-| [Agentic AI](./IA/ai-for-data-engineers.md) | The AI and machine learning concepts a data engineer needs to support models and AI applications | understand what AI systems expect from the data platform |
+| [Agentic AI](./agentic-ai/00-introduction.md) | LLMs, embeddings and vector search, RAG pipelines, agents and tool use, MCP, text-to-SQL, LLMs in pipelines, evaluation, and AI security | build data for AI agents and expose your platform to them safely |
 
 ![The main areas a data engineer works with](/img/home/what-to-learn.png)
 
