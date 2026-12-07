@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkdataenglab_docs=self.webpackChunkdataenglab_docs||[]).push([[957],{40936:a=>{a.exports=JSON.parse('{"name":"docusaurus-theme-search-algolia","id":"default"}')}}]);
