@@ -1,5 +1,4 @@
 # AWS Config
 
-- An inventory management and control tool
-- It shows the history of your infrastructure along with creating rules to make sure it conforms to the best
-  practices you've laid out
+- Inventory management and control tool
+- Shows your infrastructure's history and lets you create rules to check it follows your best practices

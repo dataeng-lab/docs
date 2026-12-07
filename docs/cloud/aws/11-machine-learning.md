@@ -2,52 +2,51 @@
 
 ## Amazon Comprehend
 
-- Uses Natural-Language-Processing (NLP) to help you understand the meaning and sentiment in your text
+- Uses NLP to understand meaning and sentiment in text
 
 ## Amazon Comprehend Medical
 
-- Detects and returns useful information in unstructured clinical text
+- Extracts useful information from unstructured clinical text
 - Uses NLP to detect Protected Health Information (PHI)
 
 ## Amazon Textract
 
-- Uses ML to automatically extract text, handwriting, and data from scanned documents
+- Uses ML to extract text, handwriting and data from scanned documents
 
 ## Amazon Kendra
 
-- Allows you to create an intelligent **search service** powered by machine learning
+- Intelligent **search service** powered by ML
 
 ## Amazon Forecast
 
-- Is a time-series forecasting service that uses machine learning and is built to give important business insights
+- ML-based time-series forecasting for business insights
 
 ## Fraud Detector
 
-- An AI service that is built to detect fraud in your data
+- AI service to detect fraud in your data
 
 ## Amazon Transcribe
 
-- Convert speech to text automatically
-- You can use this service to generate subtitles on the fly
+- Speech to text
+- Can generate subtitles on the fly
 
 ## Amazon Polly
 
-- Turns text into lifelike speech and allows you to create applications that talk to and interact with you using a variety
-  of languages and accents
+- Text to lifelike speech, in many languages and accents, for apps that talk to users
 - The opposite of Transcribe
 
 ## Amazon Lex
 
-- To build conversational interfaces in your applications using natural language models
+- Build conversational interfaces in your apps with natural language models
 
 ## Rekognition
 
-- Recognition of images and videos using deep learning and neural networks
-- Find objects, people, text, scenes in images and videos using ML
+- Image and video recognition using deep learning and neural networks
+- Finds objects, people, text and scenes
 
 ## SageMaker
 
-- Fully managed service for developers / data scientists to build ML models
+- Managed service for developers and data scientists to build ML models
 - Components
   - Ground Truth
   - Notebook
@@ -63,8 +62,8 @@
 
 ## Amazon Translate
 
-- Allows you to translate from one language to another
+- Translate from one language to another
 
 ## Amazon Personalize
 
-- Fully managed ML service to build apps with real-time personalized recommendations
+- Managed ML service for apps with real-time personalized recommendations

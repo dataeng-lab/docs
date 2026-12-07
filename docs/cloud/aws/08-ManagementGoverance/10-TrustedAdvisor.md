@@ -1,11 +1,9 @@
 # Trusted Advisor
 
-- Fully managed best-practice auditing
-- Provides real-time guidance to help you provision your resources following AWS best practices
-- Trusted Advisor checks help optimize your AWS infrastructure, increase security and performance, reduce your overall costs,
-  and monitor service limits
-- It'll scan 6 different parts of your account and look for places where you could improve your adoption of the
-  recommended best practices provided by AWS
+- Managed best-practice auditing
+- Real-time guidance to provision resources following AWS best practices
+- Helps cut costs, improve security and performance, and monitor service limits
+- Scans 6 areas of your account for improvements
   - Cost Optimization
   - Performance
   - Security

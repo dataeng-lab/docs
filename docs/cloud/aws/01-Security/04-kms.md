@@ -1,11 +1,10 @@
 # Key Management Service (KMS)
 
-- Data protection service
-- Create and control (manages) keys used to encrypt the data
-- Fully managed
-- Fully integrated with IAM for authorization
-- Able to audit KMS Key usage using [CloudTrail](./06-cloudTrail.md)
-- Seamlessly integrated into most AWS services (EBS, S3, ...)
+- Fully managed data protection service
+- Creates and manages the keys used to encrypt data
+- Uses IAM for authorization
+- Key usage auditable with [CloudTrail](./06-cloudTrail.md)
+- Built into most AWS services (EBS, S3, ...)
 - Keys
   - AWS-owned keys
   - AWS-managed keys

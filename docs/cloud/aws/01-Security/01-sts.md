@@ -1,15 +1,11 @@
 # Security Token Service (STS)
 
-- Allows to grant limited and temporary access to AWS resources
-- Token is valid for up to one hour (must be refreshed)
-- You can use the AWS Security Token Service (AWS STS) to create and provide trusted users with temporary security
-  credentials that can control access to your AWS resources.
-- Temporary security credentials work almost identically to the long-term access key credentials that your IAM users
-  can use, with the following differences:
-  - Temporary security credentials are short-term, as the name implies. They can be configured to last for anywhere from a few minutes to several hours.
-  - After the credentials expire, AWS no longer recognizes them or allows any kind of access from API requests made with them.
-  - Temporary security credentials are not stored with the user but are generated dynamically and provided to the user when requested.
-  - When (or even before) the temporary security credentials expire, the user can request new credentials,
-    as long as the user requesting them still has permissions to do so.
+- Grants trusted users limited, temporary security credentials to access AWS resources
+- Token valid for up to one hour (must be refreshed)
+- Works almost like an IAM user's long-term access keys, except:
+  - Short-term: lasts from a few minutes to several hours
+  - Once expired, AWS rejects any API request made with them
+  - Not stored with the user; generated on request
+  - The user can request new ones when (or before) they expire, as long as they still have permission
 
 ![sts](./screenshots/sts.png)

@@ -1,9 +1,9 @@
 # AWS Database Migration Service
 
-- Helps you migrate databases to AWS quickly and securely
-- The source database remains fully operational during the migration, minimizing downtime to applications that rely on the database
-- Can migrate your data to and from the most widely used commercial and open-source databases
-- Supports homogeneous migrations such as Oracle to Oracle, as well as heterogeneous migrations between different database platforms, such as Oracle or Microsoft SQL Server to Amazon Aurora.
-- Can continuously replicate your data with high availability and consolidate databases into a petabyte-scale data warehouse by streaming data to Amazon Redshift and Amazon S3
+- Migrate databases to AWS quickly and securely
+- Source database stays fully operational during migration, so app downtime is minimal
+- Migrates to and from the most widely used commercial and open-source databases
+- **Homogeneous** migrations (e.g. Oracle to Oracle) and **heterogeneous** ones (e.g. Oracle or SQL Server to Aurora)
+- Continuous replication with high availability; can consolidate databases into a petabyte-scale warehouse by streaming to Redshift and S3
 - **AWS Schema Conversion Tool (SCT)**:
-  - Convert database schema from one engine to another
+  - Convert a database schema from one engine to another

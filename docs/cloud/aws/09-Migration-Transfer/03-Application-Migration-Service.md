@@ -1,5 +1,5 @@
 # AWS Application Migration Service
 
-- Is the primary migration service recommended for lift-and-shift migrations to AWS
-- AWS encourages customers who are currently using AWS Elastic Disaster Recovery to switch to AWS MGN for future migrations
-- AWS MGN enables organizations to move applications to AWS without having to make any changes to the applications, their architecture, or the migrated servers
+- Primary recommended service for **lift-and-shift** migrations to AWS
+- AWS encourages Elastic Disaster Recovery users to switch to AWS MGN for future migrations
+- Moves apps to AWS with no changes to the apps, their architecture or the migrated servers

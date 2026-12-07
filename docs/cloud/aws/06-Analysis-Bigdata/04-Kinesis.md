@@ -1,14 +1,14 @@
 # Kinesis
 
 - **Kinesis Streams**
-  - Real-time for ingesting data
-  - You're responsible for creating the consumer and scaling the stream
+  - Real-time ingestion
+  - You build the consumers and scale the stream
 - **Data Firehose**
-  - Data transfer tool to get information to S3, Redshift, ELK or Splunk
+  - Delivers data to S3, Redshift, ELK or Splunk
   - Near real-time (60 seconds)
-  - Plug and play with AWS architecture
+  - Plug and play with AWS services
 
-- Performs real-time analysis on streams using SQL
+- Real-time analysis on streams with SQL
 
 ![Kinesis](screenshots/kinesis.PNG)
 
@@ -19,12 +19,11 @@
 
 ## Cost
 
-- Pay only for resources consumed (but it's not cheap)
+- Pay only for what you use (not cheap)
 - Serverless; scales automatically
-- Use IAM permissions to access streaming source and destination(s)
+- IAM permissions grant access to the streaming source and destination(s)
 - Schema discovery
 - **RANDOM_CUT_FOREST**
-  - SQL function used for anomaly detection on numeric columns in stream
-  - They're especially proud of this because they published a paper on it
-  - It's a novel way to identify outliers in a data set, so you can handle them however you need to
-  - Example: detect anomalous subway ridership during the NYC marathon
+  - SQL function for anomaly detection on numeric columns in a stream
+  - Novel way to spot outliers so you can handle them as needed
+  - Example: anomalous subway ridership during the NYC marathon

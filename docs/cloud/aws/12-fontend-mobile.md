@@ -2,27 +2,26 @@
 
 ## AWS Amplify
 
-- Offers tools for front-end web and mobile developers to quickly build a full-stack application on AWS
+- Tools for front-end web and mobile developers to build full-stack apps on AWS quickly
 - Two services
-  - Amplify Hosting
+  - **Amplify Hosting**
     - Frameworks: Single Page Application
     - Environments: separate dev, prod
     - SSR
-  - Amplify Studio
+  - **Amplify Studio**
     - Easy auth
     - Simplified development
     - Ready to use
 
 ## AWS Device Farm
 
-- An application testing service for testing and interacting with Android, iOS, and web apps
-- Two primary testing methods
-  - Automated: upload scripts or use built-in tests for automated parallel tests on mobile devices
-  - Remote access: swipe, gesture, and interact with devices in real time via web browsers
+- Test and interact with Android, iOS and web apps
+- Two testing methods
+  - **Automated**: upload scripts or use built-in tests, run in parallel on mobile devices
+  - **Remote access**: swipe, gesture and interact with devices in real time from a browser
 
 ## Amazon Pinpoint
 
-- Enables you to engage with customers through a variety of different messaging channels
-- It is geared towards **less technical teams**, like marketing teams, and simplifies engagement campaigns
-- The service also offers the ability to leverage **machine learning models** to better understand customer interactions
-  for future engagements
+- Engage customers through many messaging channels
+- Aimed at **less technical teams** like marketing; simplifies engagement campaigns
+- Can use **machine learning models** to understand customer interactions for future engagements

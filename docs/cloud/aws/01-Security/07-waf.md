@@ -1,6 +1,5 @@
 # AWS Web Application Firewall
 
-- Monitors the HTTP and HTTPS requests that are forwarded to Amazon CloudFront
-- Can configure conditions such as what IP addresses are allowed to make this request or what query string parameters
-  need to be passed for the request to be allowed
+- Monitors HTTP and HTTPS requests forwarded to Amazon CloudFront
+- Rules can set conditions, e.g. which IP addresses are allowed or which query string parameters a request must pass
 - Operates at layer 7

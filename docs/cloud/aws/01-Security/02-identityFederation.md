@@ -1,15 +1,14 @@
 # Identity Federation
 
-- Lets users outside of AWS assume a temporary role for accessing AWS resources
-- These users assume identity provided access role
-- Federation assumes a form of 3rd party authentication, could be:
+- Lets users outside AWS assume a temporary role to access AWS resources
+- These users assume an access role provided by the identity provider
+- Relies on 3rd party authentication, e.g.:
   - LDAP
   - Microsoft Active Directory (~= SAML)
   - Single Sign On
   - OpenID
   - Cognito
-
-- Using federation, you don't need to create IAM users (user management is outside of AWS)
+- No IAM users needed: user management stays outside AWS
 
 - **QST** May ask for given identity federation
 - **SAML Federation**

@@ -2,37 +2,35 @@
 
 ## ElastiCache
 
-- Managed service of Memcached and Redis
-- Helps reduce load of databases for read-intensive workloads
+- Managed Memcached and Redis
+- Takes load off databases for read-heavy workloads
 - Helps make your application stateless
 - **Memcached**
-  - Simple database caching solution
-  - Not a database by itself
-  - No failover or Multi-AZ support
+  - Simple database cache, not a database itself
+  - No failover or Multi-AZ
   - No backups
-  - Multi-node for partitioning of data (sharding)
+  - Multi-node for partitioning data (sharding)
 - **Redis**
-  - Supported as a caching solution
-  - Functions as a standalone database
-  - Read Replicas to scale reads and have high availability
-  - Failover and Multi-AZ support
-  - Supports backups
-  - Data Durability using AOF persistence
-  - Supports Sets and Sorted Sets
+  - Works as a cache or as a standalone database
+  - Read replicas to scale reads and for high availability
+  - Failover and Multi-AZ
+  - Backups
+  - Data durability with AOF persistence
+  - Sets and Sorted Sets
 
 ### Cache Security
 
-- Supports IAM Authentication for Redis
-- IAM policies on ElastiCache are only used for AWS API-level security
+- IAM authentication for Redis
+- IAM policies on ElastiCache only cover AWS API-level security
 - Redis AUTH
-  - You can set a "password/token" when you create a Redis cluster
-  - This is an extra level of security for your cache (on top of security group)
-  - Supports SSL in-flight encryption
+  - Set a "password/token" when creating a Redis cluster
+  - Extra security layer on top of security groups
+  - SSL in-flight encryption
 - Memcached
-  - Supports SASL-based authentication (advanced)
+  - SASL-based authentication (advanced)
 
 ## DynamoDB Accelerator (DAX)
 
-- Is a fully managed, highly available, in-memory cache for DynamoDB
-- Can reduce DynamoDB response times from milliseconds to microseconds
-- Highly available and lives inside the VPC you specify
+- Managed, highly available, in-memory cache for DynamoDB
+- Can cut DynamoDB response times from milliseconds to microseconds
+- Lives inside the VPC you choose

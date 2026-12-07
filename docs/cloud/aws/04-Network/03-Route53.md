@@ -1,10 +1,10 @@
 # Route 53
 
-- A highly available, scalable, fully managed and authoritative DNS
-- It is also a **Domain Registrar**
-- It's a global service
-- It allows you to register domain names, create hosted zones, and manage and create DNS records
-- **_Hosted Zone:_** is a container for records that define how to route traffic to a domain and its subdomains
+- Highly available, scalable, managed, authoritative DNS
+- Also a **Domain Registrar**
+- Global service
+- Register domain names, create hosted zones, create and manage DNS records
+- **_Hosted Zone:_** container for the records that route traffic to a domain and its subdomains
 
 ## DNS Record Types
 
@@ -22,8 +22,8 @@
 | **SOA**       | Contains administrative info about the zone (primary NS, contact, etc.) | `example.com → ns-123.awsdns-45.org, hostmaster@example.com` |
 
 - Supports IPv4 and IPv6
-- 7 Routing policies are available
-- **TTL (time-to-live)** is the length of time that a DNS record gets cached on the resolving server or the user's own local machine
+- 7 routing policies
+- **TTL (time-to-live):** how long a DNS record stays cached on the resolving server or the user's local machine
 
 ## Route 53 Routing Policies
 
@@ -39,5 +39,5 @@
 
 ## Traffic Flow
 
-- A visual editor lets you create sophisticated routing configurations for your resources using existing routing types
-- Supports versioning so you can roll out or roll back updates
+- Visual editor to build complex routing configurations from the existing routing types
+- Versioned, so you can roll updates out or back

@@ -1,10 +1,9 @@
 # Well-Architected Framework
 
-- Designing and operating secure, reliable, cost-effective and sustainable systems in the cloud
-
+- Design and run secure, reliable, cost-effective and sustainable systems in the cloud
 - Learn best practices
-- Measure architecture against those best practices
-- Identify areas for improvement
+- Measure your architecture against them
+- Find areas to improve
 
 ## Why use it
 

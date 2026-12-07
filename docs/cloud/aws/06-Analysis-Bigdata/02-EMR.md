@@ -1,9 +1,9 @@
 # Elastic MapReduce (EMR)
 
-- Create Hadoop clusters to process and analyze a vast amount of data
-- The cluster can be made of hundreds of EC2 instances
-- We can autoscale the cluster and it's integrated with EC2 spot instances
+- Create **Hadoop** clusters to process and analyze large amounts of data
+- Clusters can have hundreds of EC2 instances
+- Supports autoscaling and EC2 **spot** instances
 - Nodes:
-  - **Master node:** manage the cluster
-  - **Core node:** run tasks and store data
-  - **Task node (optional):** just to run tasks (usually spot nodes)
+  - **Master node:** manages the cluster
+  - **Core node:** runs tasks and stores data
+  - **Task node (optional):** runs tasks only (usually spot)

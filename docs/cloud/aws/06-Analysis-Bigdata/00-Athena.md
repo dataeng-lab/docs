@@ -1,56 +1,47 @@
 # Athena
 
-- Serverless service to query **S3** using SQL
-- Uses SQL language to query files (Built on top of **Apache Presto**)
-- It's schema on read
-- Accepts format:
+- Serverless **SQL** queries on **S3** data (built on **Apache Presto**)
+- Schema on read
+- Formats:
   - CSV
   - JSON
   - Parquet (columnar, splittable)
   - ORC (columnar, splittable)
   - Avro (row-based, splittable)
   - XML
-- Pricing: fixed amount per TB of data scanned
-- Structured, semi-structured and unstructured data
-- Use cases: BI, analytics, reporting, query logs, Ad-hoc queries
-- Athena automatically detects tables from **Glue** and creates queryable tables
+- Handles structured, semi-structured and unstructured data
+- Pricing: fixed amount per TB scanned
+- Use cases: BI, analytics, reporting, log queries, ad-hoc queries
+- Picks up tables from **Glue** automatically and makes them queryable
 
 ## Performance
 
-- **Use columnar** data for cost-savings (less scan)
-  - Apache Parquet or ORC is recommended
-  - Use Glue to convert data to Parquet or ORC
-- **Compress data** for smaller retrievals (bzip2, gzip, lz4, snappy, zlib, zstd, ...)
-- **Partition datasets** in S3 for easy querying on virtual columns
-- **Use larger files** (> 128 MB) to minimize overhead
+- **Use columnar formats** (Parquet or ORC) to scan less; convert with Glue
+- **Compress data** for smaller reads (bzip2, gzip, lz4, snappy, zlib, zstd, ...)
+- **Partition datasets** in S3 to query on virtual columns
+- **Use larger files** (> 128 MB) to cut overhead
 
 ## Costs
 
-- Pay-as-you-go
-  - $5 per TB scanned
-    - **Successful or cancelled** queries count, **failed** queries do not
-    - No charge for DDL (Create, Alter, Drop, ...)
-  - Save money by using columnar formats
-    - ORC, Parquet
-    - Save 30-90% and get better performance
-    - Good partitioning (Less query CPU)
-  - Glue and S3 have their own charges
+- Pay-as-you-go: **$5 per TB scanned**
+  - **Successful or cancelled** queries are billed, **failed** ones aren't
+  - DDL (CREATE, ALTER, DROP, ...) is free
+- Columnar formats (ORC, Parquet) save 30-90% and run faster
+- Good partitioning also helps (less query CPU)
+- Glue and S3 bill separately
 
 ## Federated Query
 
-- Query data anywhere (S3 or on-premises)
-- Use Data Source Connectors that run on AWS Lambda to run Federated Queries
+- Query data anywhere (S3 or on-premises) through Data Source Connectors running on **Lambda**
 
 ## Security
 
-- Access control
-  - IAM, ACLs, S3 bucket policies
-  - AmazonAthenaFullAccess
+- Access control: IAM, ACLs, S3 bucket policies, `AmazonAthenaFullAccess`
 - Encrypt .... ???
-- Cross-account in S3 bucket policy possible
-- Transport Layer Security (TLS) encrypts in-transit (between Athena and S3)
+- Cross-account access possible via S3 bucket policy
+- TLS encrypts traffic between Athena and S3
 
 ## Anti-Pattern
 
-- Highly formatted reports / visualization => That's what **QuickSight** is for
-- ETL (not suitable for ETL actions) => use Glue instead
+- Polished reports / visualization => use **QuickSight**
+- ETL => use **Glue**

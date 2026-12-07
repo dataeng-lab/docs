@@ -6,14 +6,14 @@
 
 - Performance
   - Massively Parallel Processing (MPP)
-  - Columnar Data Storage
-  - Column Compression (is column level operation, reduce space, reduce disk I/O)
-- Is a single AZ
-- Block size of 1 MB
+  - Columnar storage
+  - Column compression (per column; less space and disk I/O)
+- Single AZ
+- 1 MB block size
 - Indexes are materialized but not required
-- Data is stored in three different places:
-  - Original data within cluster
-  - Backup within cluster
+- Data is kept in three places:
+  - Original in the cluster
+  - Backup in the cluster
   - Backup in S3
 
 - **Durability**
@@ -31,22 +31,21 @@
 
 ## Snapshots and DR
 
-- Redshift has **Multi-AZ** mode for some clusters
-- Snapshots are point-in-time backups of a cluster stored internally in S3
-- Snapshots are incremental (only what has changed is saved)
-- It can be restored into a **new cluster**
-- Can be
-  - **Manual**: snapshot is retained until you delete it
-  - **Automatic**: e.g. every 8 hours, every 5 GB, or on schedule. You can set a retention period for automated snapshots
-- You can configure Redshift to copy snapshots, whether manual or automatic, into another region
+- **Multi-AZ** mode available for some clusters
+- Snapshots: point-in-time, incremental (only changes saved) cluster backups, stored internally in S3
+- Restore into a **new cluster**
+- Types:
+  - **Manual:** kept until you delete it
+  - **Automatic:** e.g. every 8 hours, every 5 GB, or on schedule; retention period configurable
+- Manual and automatic snapshots can be copied to another region
 
 ## COPY command
 
-- From S3, EMR, DynamoDB, remote hosts to Redshift
-- S3 requires a manifest file and IAM role
+- Loads into Redshift from S3, EMR, DynamoDB or remote hosts
+- From S3: needs a manifest file and an IAM role
 
-- **UNLOAD command:** unload from a table into files in S3
+- **UNLOAD command:** exports a table to files in S3
 
 ## Redshift Spectrum
 
-- Query data that is already in S3 without loading it into Redshift
+- Query data in S3 without loading it into Redshift

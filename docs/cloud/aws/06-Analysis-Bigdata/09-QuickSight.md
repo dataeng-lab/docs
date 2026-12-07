@@ -10,13 +10,12 @@
     - Excel
     - CSV, TSV
     - Common or extended log format
-  - Data preparation allows limited ETL (e.g. eliminate some columns in an Excel file)
+- **Data preparation:** limited ETL (e.g. drop some columns from an Excel file)
 
-- SPICE
+- **SPICE** (Super-fast, Parallel, In-memory Calculation Engine)
   - Data sets are imported into SPICE
-    - Super-fast, Parallel, In-memory Calculation Engine
-    - Uses columnar storage, in-memory, machine code generation
-    - Accelerates interactive queries on large datasets
-  - Each user gets 10 GB of SPICE
+  - Columnar storage, in-memory, machine code generation
+  - Speeds up interactive queries on large datasets
+  - 10 GB of SPICE per user
   - Highly available / durable
   - Scales to hundreds of thousands of users

@@ -1,7 +1,7 @@
 # AWS Data Pipeline
 
 - Managed ETL
-- Define data-driven workflows and automate them
+- Define and automate data-driven workflows
 - Highly available
 
 ## Components

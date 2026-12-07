@@ -7,22 +7,22 @@
 
 ## System metrics
 
-- They are metrics that you get out of the box. The more managed the service is, the more you get.
+- Come out of the box. The more managed the service, the more you get.
 
 ## Application metrics
 
-- By installing the CloudWatch agent, you can get information from inside your EC2 instances
+- Install the **CloudWatch agent** to get data from inside your EC2 instances
 
 ## Alarms
 
 ## CloudWatch Logs
 
-- **Log Group:** a collection of log streams
-- **Log Stream:** a collection of log events from the same source
-- **Log Event:** the record of what happened. It contains a timestamp and the data
+- **Log Group:** collection of log streams
+- **Log Stream:** collection of log events from the same source
+- **Log Event:** record of what happened: a timestamp plus the data
 - Logs can be streamed to
   - S3
   - Kinesis Data Streams
   - Kinesis Firehose
   - AWS Lambda
-- Logs are encrypted by default and custom encryption keys can be applied
+- Encrypted by default; you can use your own keys

@@ -1,17 +1,16 @@
 # Encryption
 
 1. Encryption in flight (SSL)
-   - Data encrypted before sending and decrypted when received by the server
-   - To protect against the MITM (Man-in-the-Middle) attack
-   - SSL certificates help to secure HTTPS
+   - Data encrypted before sending, decrypted by the receiving server
+   - Protects against MITM (Man-in-the-Middle) attacks
+   - SSL certificates secure HTTPS
 
 2. Server side encryption at rest
-   - Data is encrypted after being received by the server
-   - Data decrypted before being sent
-   - It is stored in an encrypted form thanks to a key (usually a data key)
+   - Server encrypts data after receiving it and decrypts it before sending it
+   - Stored encrypted with a key (usually a data key)
 
 3. Client side encryption
-   - Data encrypted by the client and **never** decrypted by the server
+   - Client encrypts the data; the server **never** decrypts it
 
 - SSE-S3
 - SSE-KMS

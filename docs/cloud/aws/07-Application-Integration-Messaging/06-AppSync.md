@@ -1,4 +1,4 @@
 # AWS AppSync
 
-- Is a serverless **GraphQL** and **Pub/Sub** API service that simplifies building modern web and mobile applications
-- It provides a robust, scalable GraphQL interface for application developers to combine data from multiple sources, including Amazon DynamoDB, AWS Lambda, and HTTP APIs
+- Serverless **GraphQL** and **Pub/Sub** API service for web and mobile apps
+- Scalable GraphQL interface that combines data from multiple sources: DynamoDB, Lambda, HTTP APIs

@@ -1,26 +1,23 @@
 # Glue
 
-- Fully managed ETL
-- Table definition and ETL
-- Glue crawler will extract partitions based on how your S3 data is organized
-- You can use Glue metadata catalog as metastore for Hive, inversely we can import Hive metastore to Glue
-- Runs on serverless **Spark** platform
-- Encryption:
-  - Server-side (at rest)
-  - SSL (in transit)
+- Fully managed **ETL** on a serverless **Spark** platform
+- Handles table definitions and ETL
+- **Data Catalog:** metadata repository, drop-in replacement for the Hive metastore
+  - Hive can use it as its metastore; a Hive metastore can also be imported into Glue
+- **Crawlers:** scan data to infer schemas and partitions
+  - Partitions follow how your S3 data is organized
+- Encryption: server-side at rest, SSL in transit
 - Can be event-driven **??**
-- Can provision additional **DPUs** (data processing units) to increase performance of underlying Spark jobs **??**
-- Errors reported to **CloudWatch**
-- **Data Catalog:** metadata repository that can serve as drop-in replacement for Hive metastore
-- **Crawlers:** programs that run through data to infer schemas and partitions
+- Add **DPUs** (data processing units) to speed up the underlying Spark jobs **??**
+- Errors go to **CloudWatch**
 - Bookmarking ??
 
 ## Glue cost and anti-patterns
 
-- Billed by the minute for crawler and ETL jobs
-- First million objects stored and accessed are free for the Glue Data Catalog
-- Development endpoints for developing ETL code charged by the minute **???**
+- Crawlers and ETL jobs billed by the minute
+- Data Catalog: first million objects stored and accessed are free
+- Development endpoints (for writing ETL code) billed by the minute **???**
 - Anti-patterns:
-  - Streaming data (Glue is batch oriented, minimum 5 minutes interval) => use for example Kinesis instead
-  - Multiple ETL engines (if we'll use multiple engines, Hive ...) => use EMR service instead
-  - NoSQL databases (Glue objective is to work with structured data)
+  - Streaming data: Glue is batch-oriented (5-minute minimum interval) => use Kinesis, for example
+  - Multiple ETL engines (Hive, ...) => use **EMR**
+  - NoSQL databases: Glue targets structured data

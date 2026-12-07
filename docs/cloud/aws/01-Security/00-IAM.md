@@ -2,21 +2,21 @@
 
 ## Root account
 
-- Has full access to all services
-- The account must be secured (Use MFA to do it)
+- Full access to all services
+- Secure it with MFA
 
 ## Permission
 
-- It's defined using JSON file
-- An explicit Deny overrides an Allow everywhere
+- Defined in JSON
+- An explicit Deny always overrides an Allow
 
 ## User
 
-- Identity to be identified in AWS account
-- Two types of access:
+- Identity in an AWS account
+- Two access types:
   - Programmatic
   - AWS management access
-- Once a new user is created => a new URL to log in to the account will be generated
+- Creating a new user generates a new login URL for the account
 
 ## Group
 
@@ -24,17 +24,17 @@
 
 ## Role
 
-- Is an IAM entity that defines a set of permissions for making AWS service request
+- IAM entity with a set of permissions for making AWS service requests
 - Ex: give EC2 full access to S3
 
 ## Principal
 
-An entity that can perform actions or access a service (an IAM user, a role session, a federated user, or an AWS service)
+Entity that can act on or access a service: an IAM user, a role session, a federated user, or an AWS service.
 
 ## Policy
 
-- To assign permissions to users, groups, or resources we create a policy, which is a document which explicitly lists permissions (the actions)
-- **Identity based policy:** attached to an IAM user, group, or role to define their allocated permissions
+- Document that lists permissions (actions); used to grant them to users, groups or resources
+- **Identity based policy:** attached to an IAM user, group or role; defines what it can do
 
 ```json
   {
@@ -47,7 +47,7 @@ An entity that can perform actions or access a service (an IAM user, a role sess
   }
 ```
 
-- **Resource based policy:** attached to a resource defining who can access it and perform what actions
+- **Resource based policy:** attached to a resource; defines who can access it and what they can do
 
 ```json
 {
@@ -67,43 +67,43 @@ An entity that can perform actions or access a service (an IAM user, a role sess
 - ***Managed***
   - Created by AWS
   - Read only
-  - Useful when we need to assign them to many users
+  - Good for assigning to many users
 - ***Customer***
-  - Created by the user
-  - Are readable
-  - Useful when we need to assign them to many users
+  - Created by you
+  - Readable
+  - Good for assigning to many users
 - ***Inline***
   - Attached directly to the user
-  - Useful for exception permissions
+  - Good for one-off exceptions
 
 ## Credentials
 
-- Account can be accessed using: User/PWD or Access Key (from cmd)
-- STS (Security Token Service): allows to give temporary access between services
+- Access the account with user/password or an access key (from the command line)
+- STS (Security Token Service): temporary access between services
 
 ### Access Keys
 
-- Allows programmatic access to AWS
-- Contains
+- Programmatic access to AWS
+- Made of:
   - Access Key ID
   - Secret Access Key
-- A user can have only ***two*** access keys
+- Max ***two*** access keys per user
 
 ### Multi-Factor Authentication
 
-- User to turn it on, administrator cannot enable it
-- Administrator can restrict access for example to users that only have MFA
+- Users turn it on themselves; an administrator can't enable it for them
+- An administrator can restrict access, e.g. to MFA users only
 
 ## Monitoring
 
-- Access Analyzer: identify unintended access
-- Credential Report: for auditing and compliance
+- Access Analyzer: finds unintended access
+- Credential Report: auditing and compliance
 
 ## Best practices
 
-- Create a strong password for your AWS resources
-- Use a group email alias with your AWS account
-- Enable multi-factor authentication
-- Set up AWS IAM users, groups, and roles for daily account access
-- Delete your account’s access keys
+- Use a strong password for your AWS resources
+- Use a group email alias for your AWS account
+- Enable MFA
+- Use IAM users, groups and roles for daily access
+- Delete your account's access keys
 - Enable CloudTrail in all AWS regions

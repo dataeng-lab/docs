@@ -1,52 +1,48 @@
 # CloudFront
 
-- Is used as a **Content Delivery Network (CDN)**
-- Takes content and copies it to different edge locations around the world
-- For example if we have some videos (static content) and we want to share them around the world, share buckets, ...
+- AWS's **Content Delivery Network (CDN)**: a distributed network of servers that delivers web pages and content to users based on their geographic location, the origin of the webpage and a content delivery server
+- Copies content to edge locations around the world
+- E.g. sharing videos (static content) or buckets worldwide
 - Components
-  - **Origin**: the location where all of the original files are located. It can be **S3, EC2, ELB**
-  - **Edge location**: the location where content will be cached
-  - **Distribution**: collection of Edge Locations which defines how cached content should behave
-- **Lambda@Edge** is a feature of Amazon CloudFront that lets you run code closer to users of your application, which improves performance and reduces latency
-
-## Content Delivery Network (CDN)
-
-- Distributed network of servers which delivers web pages and content to users based on their geographical location, the origin of the webpage, and a content delivery server
+  - **Origin**: where the original files live (see [Origins](#origins))
+  - **Edge location**: where content is cached
+  - **Distribution**: collection of edge locations that defines how cached content behaves
+- **Lambda@Edge**: runs your code closer to your users, for better performance and lower latency
 
 ## Origins
 
-- S3 Buckets
-  - For distributing files and caching them at the edge
-  - Enhanced security with CloudFront **Origin Access Control (OAC)**
-- Custom Origin (HTTP)
+- The origin can be **S3, EC2, ELB**
+- S3 buckets
+  - Distribute files and cache them at the edge
+  - Better security with CloudFront **Origin Access Control (OAC)**
+- Custom origin (HTTP)
   - Application Load Balancer
   - EC2 instance
-  - S3 website (must first enable the bucket as a static S3 website)
+  - S3 website (enable the bucket as a static S3 website first)
   - Any HTTP backend
 
 ## CloudFront vs S3 Cross-Region Replication
 
 - CloudFront
-  - Global Edge network
-  - Files are cached for TTL (maybe a day)
+  - Global edge network
+  - Files cached for the TTL (maybe a day)
   - Great for static content that must be available everywhere
 - S3 Cross-Region Replication
-  - Must be set up for each region you want replication to happen
-  - Files are updated in near real-time
+  - Set up for each region you want to replicate to
+  - Files updated in near real-time
   - Read-only
-  - Great for dynamic content that needs to be available at low latency in a few regions
+  - Great for dynamic content that needs low latency in a few regions
 
 ## Pricing
 
-- The cost of data out per edge location varies
+- Cost of data out varies per edge location
 - Three price classes
-  - **Price Class All:** all regions - best performance
-  - **Price Class 200:** most regions, but excludes the most expensive regions
-  - **Price Class 100:** only the least expensive regions
+  - **Price Class All:** all regions, best performance
+  - **Price Class 200:** most regions, minus the most expensive ones
+  - **Price Class 100:** only the cheapest regions
 
 ## Cache Invalidation
 
-- In case you update the back-end origin, CloudFront doesn't know about it and will only get the refreshed content after
-  the TTL has expired
-- However, you can force an entire or partial cache refresh (thus bypassing the TTL) by performing a CloudFront invalidation
-- You can invalidate all files (`*`) or a special path (`/pathname/*`)
+- CloudFront doesn't know when you update the origin; it only gets the new content once the TTL expires
+- To force a full or partial refresh (bypassing the TTL), run a CloudFront invalidation
+- Invalidate all files (`*`) or a specific path (`/pathname/*`)

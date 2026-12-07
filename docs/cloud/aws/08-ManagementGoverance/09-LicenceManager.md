@@ -1,3 +1,3 @@
 # AWS License Manager
 
-- Simplifies managing software licenses with different vendors
+- Manage software licenses from different vendors
