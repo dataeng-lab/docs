@@ -3,14 +3,13 @@
 - [Compute](#compute)
   - [App Engine](#apengine)
   - [Compute Engine](#computeangine)
-  - [Kubernetes Engine](#kubernetes)
   - [Cloud Functions](#functions)
 - [Network](#network)
 - [Data Transfer](#datatransefert)
 
-## Compute <a name="compute"></a>
+## Compute {#compute}
 
-### App Engine <a name="apengine"></a>
+### App Engine {#apengine}
 
 - Is PaaS (Platform as a Service)
 - Auto scaling and load balancing
@@ -18,7 +17,7 @@
   - Standard
   - Flexible
 
-### Compute Engine <a name="computeangine"></a>
+### Compute Engine {#computeangine}
 
 - Is IaaS (Infrastructure as a Service)
 - Scalable and high-performance VMs
@@ -27,14 +26,14 @@
   - Unmanaged: collection of instances with different configs
 - For each VM that runs for more than 25% of a month, Compute Engine automatically applies a discount for every additional minute
 
-### Cloud Functions <a name="functions"></a>
+### Cloud Functions {#functions}
 
 - Runs in response to events
 - Serverless
 - Pay for CPU and RAM
 - Each function gets an HTTP endpoint
 
-## Network <a name="network"></a>
+## Network {#network}
 
 - Composed of locations
 - Locations are divided into regions
@@ -53,7 +52,7 @@ Is a secure, individual, private cloud-computing model hosted within a public cl
 - Accelerates delivery from Compute Engine and Cloud Storage
 - Lower latency
 
-## Data Transfer <a name="datatransefert"></a>
+## Data Transfer {#datatransefert}
 
 - **Data Transfer Appliance**
   - Transfers data from external storage to the cloud

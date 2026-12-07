@@ -1,15 +1,14 @@
 # Basics
 
-- [Basics](#basics)
-  - [Access Management basics](#access-management-basics)
-  - [Security Responsibility Models](#security-responsibility-models)
-  - [Service Models](#service-models)
-  - [High Availability (HA) and Fault Tolerance (FT)](#high-availability-ha-and-fault-tolerance-ft)
-  - [RPO and RTO](#rpo-and-rto)
-  - [Scaling](#scaling)
-  - [Tiered Application](#tiered-application)
-  - [Encryption](#encryption)
-  - [AWS account](#aws-account)
+- [Access Management basics](#access-management-basics)
+- [Security Responsibility Models](#security-responsibility-models)
+- [Service Models](#service-models)
+- [High Availability (HA) and Fault Tolerance (FT)](#high-availability-ha-and-fault-tolerance-ft)
+- [RPO and RTO](#rpo-and-rto)
+- [Scaling](#scaling)
+- [Tiered Application](#tiered-application)
+- [Encryption](#encryption)
+- [AWS account](#aws-account)
 
 ## Access Management basics
 
