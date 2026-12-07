@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-"DataEngLab Docs" — a personal data-engineering knowledge base built with Docusaurus 3 (TypeScript config, React 19). Nearly all work is writing/editing Markdown under `docs/`; there is no application code or test suite. Deployed to GitHub Pages at `https://dataeng-lab.github.io/docs/` (`baseUrl: '/docs/'`).
+"DataEngLab Docs" — a personal data-engineering knowledge base built with Docusaurus 3 (TypeScript config, React 19). Nearly all work is writing/editing Markdown under `docs/`; there is no application code or test suite. Deployed to GitHub Pages at `https://docs.dataenglab.com/` (custom domain via `static/CNAME`; `baseUrl: '/'`).
 
 ## Commands
 

@@ -15,10 +15,10 @@ const config: Config = {
   },
 
   // Set the production url of your site here
-  url: 'https://dataeng-lab.github.io',
+  url: 'https://docs.dataenglab.com',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/docs/',
+  baseUrl: '/',
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
@@ -165,10 +165,10 @@ const config: Config = {
     contextualSearch: true, // auto-filter by current context (lang/version)
     searchParameters: {},   // add facets here if you use i18n/versions later
 
-    // You’re deploying to /docs/ on GitHub Pages:
+    // You’re deploying to / on GitHub Pages:
     // If search results ever drop you at wrong paths,
     // uncomment the following line to normalize result URLs.
-    // replaceSearchResultPathname: '/docs/',
+    // replaceSearchResultPathname: '/',
   },
     prism: {
       theme: prismThemes.github,
