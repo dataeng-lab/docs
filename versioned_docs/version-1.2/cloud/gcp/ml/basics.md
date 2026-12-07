@@ -3,7 +3,7 @@
 1. [Basics](#basics)
 2. [Overfitting](#overfitting)
 
-## Basics <a name="basics"></a>
+## Basics {#basics}
 
 - **Supervised Learning**
 
@@ -24,7 +24,7 @@ Example: Predict person income (labels) based on the age (feature)
   - Anomaly detection
   - Topic modeling
 
-## Overfitting <a name="overfitting"></a>
+## Overfitting {#overfitting}
 
 - Model is unable to generalize with new data
 - Causes

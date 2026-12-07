@@ -1,15 +1,14 @@
 # Relational Database Service (RDS)
 
-- [Relational Database Service (RDS)](#relational-database-service-rds)
-  - [Storage Auto Scaling](#storage-auto-scaling)
-  - [Multi-AZ](#multi-az)
-  - [Read replicas](#read-replicas)
-  - [RDS Custom](#rds-custom)
-  - [Encryption](#encryption)
-  - [Backups](#backups)
-  - [RDS \& Aurora Security](#rds--aurora-security)
-  - [Scaling](#scaling)
-  - [RDS Proxy](#rds-proxy)
+- [Storage Auto Scaling](#storage-auto-scaling)
+- [Multi-AZ](#multi-az)
+- [Read replicas](#read-replicas)
+- [RDS Custom](#rds-custom)
+- [Encryption](#encryption)
+- [Backups](#backups)
+- [RDS \& Aurora Security](#rds--aurora-security)
+- [Scaling](#scaling)
+- [RDS Proxy](#rds-proxy)
 
 ## Storage Auto Scaling
 
