@@ -15,15 +15,15 @@ const config: Config = {
   },
 
   // Set the production url of your site here
-  url: 'https://massipssa.github.io',
+  url: 'https://dataeng-lab.github.io',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/Docs/',
+  baseUrl: '/docs/',
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'massipssa', // Usually your GitHub org/user name.
-  projectName: 'Docs', // Usually your repo name.
+  organizationName: 'dataeng-lab', // Usually your GitHub org/user name.
+  projectName: 'docs', // Usually your repo name.
 
   onBrokenLinks: 'warn', // throw
   onBrokenMarkdownLinks: 'warn', // warn
@@ -114,7 +114,7 @@ const config: Config = {
           position: 'right',
         },
         {
-          href: 'https://github.com/Massipssa/Docs',
+          href: 'https://github.com/dataeng-lab/docs',
           label: 'GitHub',
           position: 'right',
         },
@@ -149,7 +149,7 @@ const config: Config = {
             },
             {
               label: 'GitHub',
-              href: 'https://github.com/Massipssa/Docs.git',
+              href: 'https://github.com/dataeng-lab/docs.git',
             },
           ],
         },
@@ -165,10 +165,10 @@ const config: Config = {
     contextualSearch: true, // auto-filter by current context (lang/version)
     searchParameters: {},   // add facets here if you use i18n/versions later
 
-    // You’re deploying to /Docs/ on GitHub Pages:
+    // You’re deploying to /docs/ on GitHub Pages:
     // If search results ever drop you at wrong paths,
     // uncomment the following line to normalize result URLs.
-    // replaceSearchResultPathname: '/Docs/',
+    // replaceSearchResultPathname: '/docs/',
   },
     prism: {
       theme: prismThemes.github,
