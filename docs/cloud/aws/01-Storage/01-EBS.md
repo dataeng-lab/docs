@@ -1,10 +1,10 @@
 # EBS (Elastic Block Store)
 
-- Storage volumes to attach EC2 instances to
-- Encryption is **disable** by default
-- Encryption can be enabled for all EBS at EC2 settings
+- Storage volumes to attach to EC2 instances
+- Encryption is **disabled** by default
+- Encryption can be enabled for all EBS volumes in EC2 settings
 - Snapshot from encrypted volume is **always** encrypted
-- Instance created from encrypted AMI are also encrypted
+- Instances created from an encrypted AMI are also encrypted
 - Encryption doesn't impact instance performance
 - EBS Encryption
   - Data is encrypted ***at-rest*** and ***in-transit***
@@ -16,10 +16,10 @@
   - Solid State Drives (SSD)
     - **General Purpose SSD (gp2):** suitable for boot disks and general applications
     - **General Purpose SSD (gp3):** suitable for high performance applications
-    - **Provisioned IOP (io1):** for OLTP and latency-sensitive applications
-    - **Provisioned IOP (io2):** for OLTP and latency-sensitive applications (with grate nb of IOPS)
+    - **Provisioned IOPS (io1):** for OLTP and latency-sensitive applications
+    - **Provisioned IOPS (io2):** for OLTP and latency-sensitive applications (with a greater number of IOPS)
   - Hard Disk Drives (HDD)
-    - **Throughput Optimized HDD:** for bigdata, warehouse and ETL
+    - **Throughput Optimized HDD:** for big data, warehouse and ETL
     - **Cold HDD (sc1):** less frequently accessed data and low cost applications
 
 - When creating EC2 instances, you can only use the following EBS volume types as boot volumes: gp2, gp3, io1, io2, and Magnetic (Standard)
@@ -31,10 +31,10 @@
 - **Volumes**
   - Are where the data is stored
   - They are always in the same AZ as EC2
-  - Can be resized in the  fly
-  - Can change the volume type in the fly
+  - Can be resized on the fly
+  - Can change the volume type on the fly
 - **Snapshot**
-  - It's a current state of the volume at point in time
-  - For consistent snapshot it's recommended to stop the instance  then take the snap
-  - Snapshot can only be shared in the region where they are created, to share them with other regions we need to copy them to those regions
+  - It's a current state of the volume at a point in time
+  - For consistent snapshot it's recommended to stop the instance, then take the snapshot
+  - Snapshots can only be shared in the region where they are created, to share them with other regions we need to copy them to those regions
 - **EBS fast snapshot restore**

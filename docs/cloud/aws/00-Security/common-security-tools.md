@@ -3,26 +3,26 @@
 - [Security Services](#security-services)
   - [AWS Shield](#aws-shield)
   - [SSM Parameter Store](#ssm-parameter-store)
-  - [AWS Secret Manager](#aws-secret-manager)
+  - [AWS Secrets Manager](#aws-secrets-manager)
   - [AWS Audit Manager](#aws-audit-manager)
   - [GuardDuty](#guardduty)
   - [Macie](#macie)
   - [Amazon Inspector](#amazon-inspector)
-  - [Cloud HSM](#cloud-hsm)
-  - [Presigned URLS](#presigned-urls)
+  - [CloudHSM](#cloudhsm)
+  - [Presigned URLs](#presigned-urls)
   - [AWS Certificate Manager (ACM)](#aws-certificate-manager-acm)
   - [AWS Artifact](#aws-artifact)
   - [Amazon Detective](#amazon-detective)
-  - [Firewall manager](#firewall-manager)
-  - [Network firewall](#network-firewall)
+  - [Firewall Manager](#firewall-manager)
+  - [Network Firewall](#network-firewall)
   - [Security Hub](#security-hub)
 
 ## AWS Shield
 
 - Network protection service
-- Offer free DDOS protection
-- Protect against **layer 3** and **layer 4** attacks only
-- Protects all AWS customers on ELB, CloudFront and Route S3
+- Offers free DDoS protection
+- Protects against **layer 3** and **layer 4** attacks only
+- Protects all AWS customers on ELB, CloudFront and Route 53
 - Protects against:
   - [SYN/UDP floods](https://www.cloudflare.com/learning/ddos/syn-flood-ddos-attack/)
   - [Reflection attacks](https://en.wikipedia.org/wiki/Reflection_attack)
@@ -31,17 +31,17 @@
 ## SSM Parameter Store
 
 - Secure storage for configuration and secrets
-- Optional Seamless Encryption using KMS
+- Optional seamless encryption using KMS
 - Serverless, scalable, durable, easy SDK
 - Version tracking of configuration / secrets
-- Security through IMA
+- Security through IAM
 - Notification with Amazon EventBridge
 - Integration with CloudFormation
 
-## AWS Secret Manager
+## AWS Secrets Manager
 
-- Store securely application secrets, database credentials, API Keys, SSH Keys, passwords, etc
-- Rotation can be used  
+- Securely store application secrets, database credentials, API keys, SSH keys, passwords, etc.
+- Rotation can be used
 - Automate generation of secrets on rotation
 - Integrated with Amazon RDS
 - Replicate Secrets across multiple AWS Regions
@@ -50,7 +50,7 @@
 ## AWS Audit Manager
 
 - Continually audit your AWS usage
-- Automated service that produces report to auditors for PCI, GDPR and more
+- Automated service that produces reports for auditors for PCI, GDPR and more
 
 ## GuardDuty
 
@@ -62,9 +62,9 @@
   - Compromised instances
   - Reconnaissance by would-be attackers
   - Port scanning, failed logins
-- Log analyzed
+- Logs analyzed
   - CloudTrail logs
-  - VPC Flow logs  
+  - VPC Flow logs
   - DNS logs
 
 ## Macie
@@ -73,37 +73,37 @@
 
 ## Amazon Inspector
 
-- Is an automated security assessment service that helps improve the security and compliance of application deployed on AWS
+- Is an automated security assessment service that helps improve the security and compliance of applications deployed on AWS
 - Inspects the **network**, **EC2 instances**, **Amazon ECR** and **Lambda Functions**
 - Two types of assessment
   - Network assessment
   - Host assessment
 
-## Cloud HSM
+## CloudHSM
 
-- KMS => AWS Manages software for encryption
+- KMS => AWS manages software for encryption
 - CloudHSM => AWS provisions encryption **hardware**
 - Dedicated Hardware (HSM = Hardware Security Module)
 - You manage your own encryption keys entirely (not AWS)
 - The CloudHSM hardware device is tamper resistant
 - FIPS 140-2 Level 3 compliance
-- CloudHSM cluster are spread across multi AZ (HA)
+- CloudHSM clusters are spread across multiple AZs (HA)
 - Supports both **symmetric** and **asymmetric** encryption (SSL/TLS keys)
 - No free tier available
 - Must use the CloudHSM Client Software
 
-## Presigned URLS
+## Presigned URLs
 
-- Generate an url which provides temporary access to an object to either upload or download object data
+- Generate a URL which provides temporary access to an object to either upload or download object data
 - They are commonly used to provide access to private objects
-- You can use AWS CLI or AWS SDK to generate presigned urls
+- You can use AWS CLI or AWS SDK to generate presigned URLs
 - Used to share private buckets in S3
 
 ## AWS Certificate Manager (ACM)
 
-- Allows to create, manage, and deploy **public** and **private** SSL certificates for use with other AWS services
+- Allows you to create, manage, and deploy **public** and **private** SSL certificates for use with other AWS services
 - No more paying for SSL certificates. You pay for the resources that utilize your certificates (such as ELB)
-- Renew and deployment can be automated
+- Renewal and deployment can be automated
 - Easy to set up
 
 ## AWS Artifact
@@ -113,15 +113,15 @@
 
 ## Amazon Detective
 
-- Analyze and investigate and quickly identify the root cause of potential security issue or suspicious activities
+- Analyze, investigate, and quickly identify the root cause of potential security issues or suspicious activities
 
-## Firewall manager
+## Firewall Manager
 
-- Is security management service in single pane of glass
-- This allows to centrally set up and manage firewall rules across multiple AWS accounts and applications in AWS Organizations
+- Is a security management service in a single pane of glass
+- It allows you to centrally set up and manage firewall rules across multiple AWS accounts and applications in AWS Organizations
 - It is integrated with AWS Organizations so you can enable AWS WAF rules, AWS Shield Advanced protection, security groups, AWS Network Firewall rules, and Amazon Route 53 Resolver DNS Firewall rules
 
-## Network firewall
+## Network Firewall
 
 - Managed service that makes it easy to deploy physical firewall protection across your VPCs
 

@@ -3,59 +3,59 @@
 - IaaS
   - It's created from an image
   - Scale sets: manage a group of identical, load-balanced VMs
-    - Can scale on demand or on defined schedule
-    - Set automatically a load balancer to ensure that resources are being used efficiently
-  - Availability sets: ensure VMs stagger updates, power and network connectivity preventing from losing VMs
+    - Can scale on demand or on a defined schedule
+    - Automatically set up a load balancer to ensure that resources are being used efficiently
+  - Availability sets: ensure VMs stagger updates, power and network connectivity, preventing from losing VMs
     - Update domain
     - Fault domain
-      - Groups VMs by common source power and network switch
-    - Split Vms across three fault domains
+      - Groups VMs by common power source and network switch
+    - Split VMs across three fault domains
 
 ## Azure Desktop ??
 
 ## Azure container
-- PaaS 
 
-## Azure function
+- PaaS
 
-- event-driven
-- serverless
-- Benefit
+## Azure Functions
+
+- Event-driven
+- Serverless
+- Benefits
   - No infra management
   - Scalability
   - Pay for what you use
-- Stateless (default) or stateful 
+- Stateless (default) or stateful
 
-## Azure App Service 
+## Azure App Service
 
-- Support Windows and Linux 
-- Automated deployment from Github, Azure DevOps and any Git repository
-- Is HTTP-based service for hosting web apps, Rest full APIs and mobile back ends
+- Supports Windows and Linux
+- Automated deployment from GitHub, Azure DevOps and any Git repository
+- Is an HTTP-based service for hosting web apps, RESTful APIs and mobile back ends
 
-## Azure Virtual Network 
+## Azure Virtual Network
 
-- Enable resource to communicate
-- Supports private and public endpoints 
+- Enables resources to communicate
+- Supports private and public endpoints
 - Filter traffic
-  - Network security groups (inbound and outbound rules) 
+  - Network security groups (inbound and outbound rules)
   - Network virtual appliance: specialized VMs (running firewall, performing wide area network (WAN) optimization)
-- Peering: enables to connect VNs 
-  - Network between peered network is private
-  - Travel in Microsoft backbone network
+- Peering: enables connecting VNets
+  - Network traffic between peered networks is private
+  - Travels over the Microsoft backbone network
 - User Defined Routes (UDR)
-  - Allows to control routing table between subnets or between VNs 
+  - Allows controlling the routing table between subnets or between VNets
 
 ## Azure Virtual Private Network
 
-- Uses encrypted tunnel 
-- Only one VPN gateway can be deployed in each virtual network 
-- VPN gateway 
-  - policy-based 
-  - route-based 
-  - both use pre-shaded key as the only method of authentication
+- Uses encrypted tunnel
+- Only one VPN gateway can be deployed in each virtual network
+- VPN gateway
+  - policy-based
+  - route-based
+  - both use pre-shared key as the only method of authentication
 
-## Azure ExpressRoute 
+## Azure ExpressRoute
 
-- Extends on-premise network to cloud over private connection 
+- Extends on-premise network to cloud over private connection
 - ExpressRoute connections don't go over the public internet
-  

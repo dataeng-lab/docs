@@ -3,17 +3,17 @@
 ## Benefits
 
 - **Cost-effective:** you pay for what you consume. Pay-as-you-go (PAYG)
-- **Global:** we can choose regions in every part in world
-- **Secure:** cloud provider put a lot of effort to secure services
+- **Global:** we can choose regions in every part of the world
+- **Secure:** cloud providers put a lot of effort into securing services
 - **Reliable**
   - data backups
   - disaster recovery
   - data replication
   - fault tolerance
 - **Scalable:** increase and decrease resources and services based on demand
-- **Elastic:** automate scaling during the spikes and drop in demand
+- **Elastic:** automate scaling during spikes and drops in demand
 
-## Cloud services type
+## Cloud service types
 
 - SaaS (Software as a Service) --> For customers
 - PaaS (Platform as a Service) --> For developers
@@ -21,9 +21,9 @@
 
 ## Cloud types
 
-- **Public Cloud:** everything is built on the cloud provider (Known also as Cloud-Native)
-- **Private Cloud:** everything is built on the company's datacenter (Known also as On-premise)
-- **Hybrid Cloud:**  using both On-premise, and a Cloud Service Provider
+- **Public Cloud:** everything is built on the cloud provider (also known as Cloud-Native)
+- **Private Cloud:** everything is built on the company's datacenter (also known as On-premise)
+- **Hybrid Cloud:** using both On-premise and a Cloud Service Provider
 
 ## Advantages
 
@@ -37,11 +37,11 @@
 
 ## Global infrastructure
 
-- A **region** a grouping of multiple datacenters (Availability Zones)
+- A **region** is a grouping of multiple datacenters (Availability Zones)
   - 58 regions available across 140 countries
-- A **geography** is discreet market of two or more regions that preserves data residency and compliance boundries
+- A **geography** is a discrete market of two or more regions that preserves data residency and compliance boundaries
   - United States
-  - Azure Government(US)
+  - Azure Government (US)
   - Canada
   - Brazil
   - Mexico
@@ -51,18 +51,18 @@
     - Supports Availability Zones
   - Alternate (other) region
     - Do not support Availability Zones
-- **General availability (GA)** is when a service is considered ready to be used publicly by everyone 
+- **General availability (GA)** is when a service is considered ready to be used publicly by everyone
 - Service available
   - **Foundational:** when GA,
-    - Immediately or in 12 months in Recommended an Alternate Regions
-  - **Mainstream:** When GA,
+    - Immediately or in 12 months in Recommended and Alternate Regions
+  - **Mainstream:** when GA,
     - Immediately or in 12 months in Recommended Regions
     - May become available in Alternate Regions based on customer demand
   - **Specialized:** available in Recommended or Alternate Region based on customer demand
-- **Availability Zone (AZ)** is physical location made up of one or more datacenter
-  - A region will generally contain **3 availability Zones**
+- **Availability Zone (AZ)** is a physical location made up of one or more datacenters
+  - A region will generally contain **3 Availability Zones**
   - Datacenters within a region will be isolated from each other (so different buildings). But they will be close enough
-    provide low-latency
+    to provide low latency
   - AZ is made of
     - **Fault domain**
     - **Update domain**
@@ -72,23 +72,23 @@
 
 - **Compute services**
   - Azure VM
-  - Container instances..
+  - Container Instances
   - Service Fabric
   - Functions
   - Batch
 
 - **Storage services**
-  - Azure Data Lake storage: to store structured and unstructured data (used when we are working with big data)
+  - Azure Data Lake Storage: to store structured and unstructured data (used when we are working with big data)
 
 - **Database services**
   - Azure Cosmos DB
-    - A fully managed NoSQL databases
+    - A fully managed NoSQL database
     - Designed for scale with a guarantee of 99,999% availability
-  
+
   - Azure SQL Database
     - Fully managed MS SQL database with auto-scale
     - Integral intelligence and robust security
-  - Azure Database for PostgreSQL/MYSQL/MariaDB
+  - Azure Database for PostgreSQL/MySQL/MariaDB
   - Azure Synapse Analytics (Azure SQL Data Warehouse)
   - Cache for Redis
 - Application integration
@@ -96,7 +96,7 @@
 - Mobile
 - ...
 
-- Azure Resource Manage (ARM) for Infrastructure as Code
+- Azure Resource Manager (ARM) for Infrastructure as Code
 - Use Azure Quick Start Template to start up rapidly
 
 - Azure Virtual Network (vNet) and Subnets
@@ -108,7 +108,7 @@
 
 - Key Vault: helps you safeguard cryptographic keys and other secrets used by cloud apps and services
 
-- Azure Marketplace: apps and services are made available by a third-party publishers to quickly get started
+- Azure Marketplace: apps and services are made available by third-party publishers to quickly get started
 
 - Support plans
   - Basic
@@ -118,70 +118,62 @@
 
 ## Hierarchy
 
-  ```
-  ---> Management group
-    | 
-    |---> Subscription
-        |
-        |--> Resource Group
-           |
-           |--> Resource
-  ```      
-  
+![Azure hierarchy: a management group contains subscriptions, a subscription contains resource groups, and a resource group contains resources](./img/hierarchy.excalidraw.svg)
+
 ## Resources
 
 - Objects used to manage services in Azure
 - Represent service lifecycle
-- All resources are represented as Json template
-  
-## Resource group  
+- All resources are represented as JSON templates
 
-- Logic container for resources
+## Resource group
+
+- Logical container for resources
 - Grouping of resources
 - Some strategies to group resources:
   - Type (sql, web, ...)
   - Lifecycle (app, environment)
-  - Departament
+  - Department
   - Billing, location or combination of those
-- Resource can only be assigned to one resource group
+- A resource can only be assigned to one resource group
 - They cannot be nested
-- **IAM** is used to manage access  
+- **IAM** is used to manage access
 - **Azure Resource Explorer** to view resource details
 
 ## Subscription
 
 - Unit of management
-- A way to logically manage resources group and facilate billing
+- A way to logically manage resource groups and facilitate billing
 - Two types of subscriptions can be used
   - Billing boundary
-  - Access control boundar
+  - Access control boundary
 
 ## Management group
 
-- Mange a group of subscriptions
-- Management group can be nested
+- Manage a group of subscriptions
+- Management groups can be nested
 
 ### Resource Manager
 
-- Resources can be managed using one of these mean
+- Resources can be managed using one of these means
   - Portal
-  - Rest
-  - Powershell
+  - REST
+  - PowerShell
   - CLI
   - SDKs
-- All the tools uses **Azure Resource Manager**
+- All the tools use **Azure Resource Manager**
 - RM controls access and resources
 
-- tenantID: A tenant is a specific organization that owns and manages a instance of Azure
+- tenantID: A tenant is a specific organization that owns and manages an instance of Azure
 
-## Cost managment
+## Cost management
 
 - **Cost analysis:** explore and analyze organization cost
-- **Cost alerts:** raise an alerts
+- **Cost alerts:** raise alerts
   - Budget alerts
   - Credit alerts
-  - Departement spending quota alerts
-- **Budget**: a way to set budget by subscription, resource group, resouce, ...
+  - Department spending quota alerts
+- **Budget**: a way to set budget by subscription, resource group, resource, ...
 
 - Pricing calculator Vs Total Cost of Ownership (TCO) calculator
 - Tags ?

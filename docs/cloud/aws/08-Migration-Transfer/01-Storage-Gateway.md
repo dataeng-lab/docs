@@ -4,8 +4,8 @@
 - It can help with a one-time migration or a long-term pairing of your architecture with AWS
 - Types
   - **S3 File Gateway**
-    - Configured S3 buckets are accessible using the **NFS** and **SMB** protocol
-    - Most recently used data is cached in the File gateway
+    - Configured S3 buckets are accessible using the **NFS** and **SMB** protocols
+    - Most recently used data is cached in the File Gateway
     - Bucket access using IAM roles for each File Gateway
     - SMB Protocol has integration with Active Directory (AD) for user authentication
   - **FSx File Gateway**
@@ -17,4 +17,4 @@
       - Cached volumes
       - Stored volumes
   - **Tape Gateway**
-    - Some companies have backup process using physical tapes
+    - Some companies have backup processes using physical tapes

@@ -5,7 +5,7 @@
 - Fully managed
 - Fully integrated with IAM for authorization
 - Able to audit KMS Key usage using [CloudTrail](../00-Security/cloudTrail.md)
-- Seamlessly integrated into most AWS service (EBS, S3, ...)
+- Seamlessly integrated into most AWS services (EBS, S3, ...)
 - Keys
   - AWS-owned keys
   - AWS-managed keys

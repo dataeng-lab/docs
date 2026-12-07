@@ -1,13 +1,13 @@
 # Azure Active Directory
 
-- **Identity:** think that get authenticated
-  - User with username and pwd
+- **Identity:** a thing that gets authenticated
+  - User with username and password
   - Application or service using secret key or certificates
-  
+
 - **Azure AD:** is an identity provider
-  - Centralize user management
-  - Enable high security
-  - Additional feature like MFA, Access List Control (ACL),...
+  - Centralized user management
+  - Enables high security
+  - Additional features like MFA, Access Control List (ACL), ...
 
 - **Managed identities**
   - **System-assigned**
@@ -17,4 +17,4 @@
     - Its lifecycle is independent of any Azure resource lifecycle
     - Can be shared with other resources
 
-![azure-ad](../screenshots/azure-ad.PNG)
+![Azure AD](../screenshots/azure-ad.PNG)

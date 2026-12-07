@@ -1,20 +1,20 @@
 # Datalab (Deprecated)
 
-- Interactive tool for exploring and visualize data
-- Build on Jupyter
-- Support languages:
+- Interactive tool for exploring and visualizing data
+- Built on Jupyter
+- Supported languages:
   - Python
   - SQL
-  - Javascript
-- Allows to interact with:
+  - JavaScript
+- Allows you to interact with:
   - BigQuery
   - ML Engine
   - Stackdriver
   - Compute Engine
   - Cloud Storage
-- Create Datalab: ```datalab create (instance-name)```
-- Connect to Datalab: ```datalab connect (instance-name)```
-- When Datalab is created, the followings are created:
+- Create Datalab: `datalab create (instance-name)`
+- Connect to Datalab: `datalab connect (instance-name)`
+- When Datalab is created, the following are created:
   - VPC
   - Compute Engine
-  - **Source Repository** stores the notebooks  
+  - **Source Repository** stores the notebooks

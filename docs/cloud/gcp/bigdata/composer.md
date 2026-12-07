@@ -1,17 +1,16 @@
-
 # Composer
 
 - Fully managed service of ***Apache Airflow***
-- Allows to: create, schedule and monitor a data workflow
+- Allows you to create, schedule and monitor a data workflow
 - Composer = Airflow + Google Kubernetes Engine (GKE) + Cloud Storage
-  
+
 ```python
 
 from airflow import DAG
 from airflow.operators import BashOperator
 from datetime import datetime, timedelta
 
-# 1 - declare defautl arguments
+# 1 - declare default arguments
 default_args = {
     'owner': 'massipssa',
     'depends_on_past': False,

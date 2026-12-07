@@ -2,8 +2,8 @@
 
 ## Decision tree
 
-![databases](./screenshots/databases.png)
+![Database decision tree](./screenshots/databases.png)
 
-## Comapraison
+## Comparison
 
-![compare_db](./screenshots/compare_db.png)
+![Database comparison](./screenshots/compare_db.png)

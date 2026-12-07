@@ -2,37 +2,37 @@
 
 It offers four options to build ML models
 
-- **BigQuery ML:** uses sql query to create ml models
-- **Pre-Builds APIs:** programming options
-- **Auto ML:** no code options to build models on Vertex AI
+- **BigQuery ML:** uses SQL queries to create ML models
+- **Pre-built APIs:** programming options
+- **AutoML:** no-code option to build models on Vertex AI
 - **Custom training:** custom environment
 
-![ml_options](../screenshots/ml/gcp_ml_options.png)
+![ML options in GCP](../screenshots/ml/gcp_ml_options.png)
 
-- [source]: google training session
+Source: Google training session
 
-## How to choose ?
+## How to choose?
 
-![ml_options](../screenshots/ml/choose_model.png)
+![How to choose an ML option](../screenshots/ml/choose_model.png)
 
-## Pre-Builds APIs
+## Pre-built APIs
 
-- Neutral Language API
-- Extract entities
+- Natural Language API
+  - Extract entities
   - Detect sentiments
   - Analyze syntax
   - Classify content
-  - Vision API
-    - Lab & web detection
-    - Logo detection
-    - Landmark detection
-    - Crop hints
-    - Explicit content detection
+- Vision API
+  - Label & web detection
+  - Logo detection
+  - Landmark detection
+  - Crop hints
+  - Explicit content detection
 
 - Cloud Speech-to-Text API
-  - Three types of reorganization
-    - Synch (REST and gRPC): 1 minute or less
-    - Asynch (REST and gRPC): up to 480 minutes
+  - Three types of recognition
+    - Sync (REST and gRPC): 1 minute or less
+    - Async (REST and gRPC): up to 480 minutes
     - Streaming (gRPC): for real-time speech
   - Sample rate between 8000 Hz and 48000 Hz
   - Recommended 16000 Hz
@@ -46,29 +46,26 @@ It offers four options to build ML models
 ## Custom training
 
 - Vertex AI Workbench
-  - Pre-built container: Tensorflow, Pytorch, Scikit-learn, ...
+  - Pre-built container: TensorFlow, PyTorch, Scikit-learn, ...
   - Custom container
 
 ## Vertex AI
 
 1. Data preparation
-
-- Upload data: text, tabular, image, video,
-- Feature engineering
+   - Upload data: text, tabular, image, video
+   - Feature engineering
 
 2. Train model
+   - Model training
+   - Model evaluation
 
-- Model training
-- Model evaluation
+   ![Model types](../screenshots/ml/model_types.png)
 
-![model_types](../screenshots/ml/model_types.png)
-
-- [source]: google training session
+   Source: Google training session
 
 3. Model serving
-
-- Model deployment
-- Model monitoring
+   - Model deployment
+   - Model monitoring
 
 ## BigQuery ML
 
