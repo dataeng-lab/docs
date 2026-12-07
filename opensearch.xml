@@ -4,8 +4,8 @@
   <ShortName>DataEngLab Docs</ShortName>
   <Description>Search DataEngLab Docs</Description>
   <InputEncoding>UTF-8</InputEncoding>
-  <Image width="16" height="16" type="image/x-icon">https://dataeng-lab.github.io/docs/img/favicon.ico</Image>
-  <Url type="text/html" method="get" template="https://dataeng-lab.github.io/docs/search?q={searchTerms}"/>
-  <Url type="application/opensearchdescription+xml" rel="self" template="https://dataeng-lab.github.io/docs/opensearch.xml" />
-  <moz:SearchForm>https://dataeng-lab.github.io/docs/</moz:SearchForm>
+  <Image width="16" height="16" type="image/x-icon">https://docs.dataenglab.com/img/favicon.ico</Image>
+  <Url type="text/html" method="get" template="https://docs.dataenglab.com/search?q={searchTerms}"/>
+  <Url type="application/opensearchdescription+xml" rel="self" template="https://docs.dataenglab.com/opensearch.xml" />
+  <moz:SearchForm>https://docs.dataenglab.com/</moz:SearchForm>
 </OpenSearchDescription>
