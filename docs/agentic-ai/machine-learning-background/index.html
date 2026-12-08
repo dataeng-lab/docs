@@ -10,8 +10,8 @@
 
 
 <link rel="search" type="application/opensearchdescription+xml" title="DataEngLab Docs" href="/opensearch.xml"><link rel="stylesheet" href="/assets/css/styles.9b1e3385.css">
-<script src="/assets/js/runtime~main.b9618672.js" defer="defer"></script>
-<script src="/assets/js/main.7a128f41.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.5e526d97.js" defer="defer"></script>
+<script src="/assets/js/main.dcfda04f.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -51,6 +51,7 @@ segment rather than the segment they had then).</li>
 <p>Preventing it is a data modeling job: keep history (slowly changing dimensions, event logs, table snapshots or
 <a class="" href="/docs/data/apache-iceberg/time-travel-and-branching">Iceberg time travel</a>), and join features <strong>as of</strong>
 each example&#x27;s timestamp.</p>
+<p><img decoding="async" loading="lazy" alt="Timeline for one training example with a prediction time of 1 June. orders_last_90d, computed from 1 March to 31 May, is correct. total_orders computed over the full history, and refund_reason filled in during July, use data from after the prediction time: that is leakage. The label, whether the customer churned in June, lies after the prediction time" src="/assets/images/point-in-time.excalidraw-385adabf43bd6412a0d8d088b541a3da.svg" width="930" height="406" class="img_ev3q"></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="training-serving-skew">Training-serving skew<a href="#training-serving-skew" class="hash-link" aria-label="Direct link to Training-serving skew" title="Direct link to Training-serving skew" translate="no">​</a></h2>
 <p><strong>Training-serving skew</strong> happens when a feature is computed one way for training (a Spark job over the
 lakehouse) and another way at inference (a Python service reading a database). Small differences, such as a

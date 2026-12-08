@@ -10,8 +10,8 @@
 
 
 <link rel="search" type="application/opensearchdescription+xml" title="DataEngLab Docs" href="/opensearch.xml"><link rel="stylesheet" href="/assets/css/styles.9b1e3385.css">
-<script src="/assets/js/runtime~main.b9618672.js" defer="defer"></script>
-<script src="/assets/js/main.7a128f41.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.5e526d97.js" defer="defer"></script>
+<script src="/assets/js/main.dcfda04f.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -49,6 +49,7 @@ for hundreds of millions.</p>
 <p><strong>Approximate nearest neighbour (ANN)</strong> indexes trade a little accuracy for a lot of speed. The ones you&#x27;ll
 meet most often:</p>
 <table><thead><tr><th>Index</th><th>How it works</th><th>Trade-off</th></tr></thead><tbody><tr><td><strong>HNSW</strong></td><td>A multi-layer graph where each vector links to its neighbours; search walks the graph</td><td>Fast and accurate, but the graph lives in memory and builds slowly</td></tr><tr><td><strong>IVF</strong></td><td>Vectors are grouped into clusters; a query only scans the closest clusters</td><td>Lighter on memory, faster to build; accuracy depends on how many clusters you probe</td></tr><tr><td><strong>Quantization</strong> (PQ, scalar, binary)</td><td>Compresses vectors to fewer bits</td><td>Cuts memory several times over, at some cost in accuracy; often combined with HNSW or IVF</td></tr></tbody></table>
+<p><img decoding="async" loading="lazy" alt="Exact search compares the query with all 14 vectors and returns the true 3 nearest. ANN with an IVF index compares it only with the 5 vectors in the closest cluster: much faster, but it misses one true neighbour in a skipped cluster, so recall is 2 of 3" src="/assets/images/nearest-neighbour-search.excalidraw-ee394b7e94d8e9a78ae218515d47149f.svg" width="1060" height="410" class="img_ev3q"></p>
 <p>The quality measure for ANN is <strong>recall</strong>: the share of the true nearest neighbours the index actually returns.
 Every index has parameters that trade recall against latency (<code>ef_search</code> for HNSW, <code>nprobe</code> for IVF). Measure
 recall on your data instead of trusting defaults.</p>
@@ -73,6 +74,7 @@ selective, you can end up with 1 result out of the 5 you asked for, or none.</li
 <li class=""><strong>Pre-filtering</strong> (or filtering during the index walk) applies the filter while searching, so you get <em>k</em>
 results that all match. Check that your store does this, especially for permission filters.</li>
 </ul>
+<p><img decoding="async" loading="lazy" alt="Post-filtering: the vector search returns the top 5 documents, then drops those not in tenant acme, leaving 1 of the 5 requested results. Pre-filtering: the search only considers acme documents, so it returns 5 results that all match" src="/assets/images/vector-filtering.excalidraw-edaa4706148799772b86dd535447d22e.svg" width="990" height="342" class="img_ev3q"></p>
 <p>Keep filter fields (tenant, permissions, dates, document type) as metadata next to the vector, not in a separate
 system you join afterwards.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="hybrid-search">Hybrid search<a href="#hybrid-search" class="hash-link" aria-label="Direct link to Hybrid search" title="Direct link to Hybrid search" translate="no">​</a></h2>

@@ -10,8 +10,8 @@
 
 
 <link rel="search" type="application/opensearchdescription+xml" title="DataEngLab Docs" href="/opensearch.xml"><link rel="stylesheet" href="/assets/css/styles.9b1e3385.css">
-<script src="/assets/js/runtime~main.b9618672.js" defer="defer"></script>
-<script src="/assets/js/main.7a128f41.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.5e526d97.js" defer="defer"></script>
+<script src="/assets/js/main.dcfda04f.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -74,6 +74,7 @@ step inside it, such as retrieval, each LLM call, and each tool call. For every 
 </ul>
 <p>When a user reports a wrong answer, the trace shows whether retrieval missed the right document, a tool
 returned an error, or the model ignored the context, instead of leaving you to guess.</p>
+<p><img decoding="async" loading="lazy" alt="A 7.8-second trace for the question &amp;quot;Why did revenue drop yesterday?&amp;quot;, with spans on a time axis: vector search, LLM call 1, a run_sql tool call that fails because a column does not exist, LLM call 2 that fixes the query, a successful run_sql call returning 31 rows, and LLM call 3 with the final answer. Each span shows what was recorded, such as tokens, prompt version and the error" src="/assets/images/trace-spans.excalidraw-8d0764bef778fd87cea64208e8cc2af8.svg" width="1210" height="444" class="img_ev3q"></p>
 <p>OpenTelemetry has semantic conventions for generative AI spans, and dedicated tools (Langfuse, LangSmith, Arize
 Phoenix, MLflow Tracing, and others) store and display traces. Whatever you use, export traces to your
 warehouse as well. Questions like &quot;cost per tenant per day&quot; or &quot;which tool fails most after the last release&quot;

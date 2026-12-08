@@ -10,8 +10,8 @@
 
 
 <link rel="search" type="application/opensearchdescription+xml" title="DataEngLab Docs" href="/opensearch.xml"><link rel="stylesheet" href="/assets/css/styles.9b1e3385.css">
-<script src="/assets/js/runtime~main.b9618672.js" defer="defer"></script>
-<script src="/assets/js/main.7a128f41.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.5e526d97.js" defer="defer"></script>
+<script src="/assets/js/main.dcfda04f.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -26,7 +26,7 @@ can use it. Assistants, IDEs and agent frameworks from many vendors now support 
 <p>For a data engineer, MCP is the most likely way you&#x27;ll be asked to &quot;connect the agent to our data&quot;: the
 warehouse, the catalog, the orchestrator, the data quality tool.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="architecture">Architecture<a href="#architecture" class="hash-link" aria-label="Direct link to Architecture" title="Direct link to Architecture" translate="no">​</a></h2>
-<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">Host application (chat assistant, IDE, custom agent)</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  └── MCP client  ──(one connection per server)──►  MCP server  ──►  warehouse, catalog, API...</span><br></span></code></pre></div></div>
+<p><img decoding="async" loading="lazy" alt="The host application runs the LLM and the agent loop, with one MCP client per server. Each client connects to one MCP server over stdio or Streamable HTTP, and each server talks to a real system: the warehouse, the data catalog or the orchestrator" src="/assets/images/mcp-architecture.excalidraw-bdcb4766a65cd090c3e5e289f648b8f7.svg" width="1030" height="420" class="img_ev3q"></p>
 <ul>
 <li class="">The <strong>host</strong> is the application the user interacts with. It runs the LLM loop.</li>
 <li class="">The <strong>client</strong> is the part of the host that speaks MCP to one server.</li>
