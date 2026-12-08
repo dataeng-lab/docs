@@ -1,141 +1,127 @@
 # Virtual Private Cloud (VPC)
 
-![archi](./img/archi.png)
+A VPC is your own isolated network inside an AWS Region. You choose its IP range, split it into subnets, and decide what can reach the internet, other VPCs or your data center. Almost everything that isn't fully serverless (EC2, RDS, EKS, Lambda in a VPC) runs inside one.
 
-## Subnet
+![VPC architecture](./img/archi.png)
 
-- Is a virtual firewall
-- Always tied to one AZ (e.g. eu-west has 3 AZs => 3 subnets)
-- Private by default
+![VPC with public and private subnets](../images/network-archi.png)
 
-## Internet Gateway
+## CIDR and the default VPC
 
-- Lets resources in a VPC (e.g. EC2 instances) reach the internet
-- Highly available, scales horizontally
-- One IGW per VPC, and one VPC per IGW
-- On its own, an IGW gives no internet access: it must be associated with the [Route Table](#route-table)
-- Does **_Static Network Address Translation_** (private IP to public IP)
+- A VPC lives in one Region and spans all its AZs.
+- IPv4 block size: between `/16` (65,536 addresses) and `/28` (16 addresses). You can add secondary CIDR blocks later.
+- Use private ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) and plan them so they don't overlap with other VPCs or on-premises networks. Overlaps block peering and VPN routing later.
+- AWS reserves **5 addresses in every subnet**: the network address, `.1` (VPC router), `.2` (DNS), `.3` (reserved for future use) and the broadcast address. A `/28` therefore gives you 11 usable IPs.
+- Every Region has a **default VPC** (`172.31.0.0/16`) with one public subnet per AZ. Fine for experiments; build your own for anything real.
+- IPv6: you can attach an Amazon-provided `/56` (or bring your own). Subnets get `/64`s. All IPv6 addresses are public, so use an egress-only internet gateway to block inbound traffic.
 
-## Route Table
+## Subnets
 
-- Decides where network traffic goes in a VPC
-- A VPC can have several route tables
-- Each subnet is associated with exactly one route table; with no explicit association, it uses the main route table
-- Controls how the VPC Router forwards traffic leaving a subnet
+- A subnet is a slice of the VPC's CIDR and lives in **exactly one AZ**. Spread subnets across AZs for high availability.
+- "Public" or "private" isn't a setting. It depends on the route table:
+  - **Public subnet:** its route table has a route `0.0.0.0/0 → internet gateway`.
+  - **Private subnet:** no route to the internet gateway. Outbound internet, if needed, goes through a NAT gateway.
+- Instances in a public subnet also need a public IPv4 or Elastic IP to be reachable from the internet. "Auto-assign public IPv4" is a subnet setting.
 
-## Security group
+## Internet gateway (IGW)
 
-- Only **_allow_** rules (open ports); rules are permissive
-- Linked to instances
-- **Stateful**
-- The default SG can't be deleted
-- Up to five SGs per instance
-- Can allow traffic from:
-  - An IP range or a single IP address
-  - Another security group
-- Limits
-  - Up to 10000 SGs per region (default 2500)
-  - 60 inbound and outbound rules per SG
-  - 16 SGs per Elastic Network Interface
+- Lets resources with a public IP reach the internet and be reached from it.
+- One IGW per VPC, one VPC per IGW. Horizontally scaled and highly available, no bandwidth limit to manage.
+- Does 1:1 NAT between an instance's private IP and its public IP. The instance itself only ever sees its private IP.
+- Attaching an IGW does nothing on its own: you also need a route to it in the subnet's route table.
 
-## Network Access Control Lists (NACLs)
+## Route tables
 
-- Optional firewall layer controlling traffic in and out of one or more subnets
-- Used to **block** specific IP addresses or ranges
-- Has both **_allow_** and **_deny_** rules
-- One NACL can cover many subnets, but a subnet has only one NACL
-- **Stateless**
-- The default rule can't be updated
+- Each subnet is associated with exactly one route table. Subnets without an explicit association use the VPC's **main** route table.
+- Every route table has a **local** route for the VPC CIDR that you can't delete: all subnets in a VPC can reach each other (subject to security groups and NACLs).
+- When several routes match, the most specific one wins (longest prefix match).
+- Common targets: IGW, NAT gateway, VPC peering connection, transit gateway, virtual private gateway, gateway VPC endpoint.
+- Tip: leave the main route table private and create custom ones for public subnets, so a new subnet is never public by accident.
 
-## VPC Peering
+## NAT gateway
 
-- Connects two VPCs through a direct route over the private network, using private IP addresses
-- Instances behave as if they were in the same VPC
-- Works cross-account and cross-region
-- No transitive peering
-- No overlapping CIDR ranges
-- Data is encrypted
+Gives instances in private subnets outbound access to the internet (patches, external APIs) without letting the internet connect in.
 
-## NAT Gateway
+- Managed by AWS. You create it **in a public subnet** and give it an Elastic IP. Private subnets route `0.0.0.0/0` to it.
+- Lives in one AZ. For HA, create one NAT gateway per AZ and point each AZ's private route table at its local one. That also avoids cross-AZ data charges.
+- Scales automatically up to 100 Gbps.
+- No security group on the NAT gateway itself; filter with NACLs and the instances' security groups.
+- Billed per hour plus per GB processed. On busy workloads the per-GB charge adds up: use gateway endpoints for S3 and DynamoDB traffic instead of sending it through NAT.
+- A **NAT instance** (an EC2 instance doing NAT) is the old approach. You manage scaling, failover and patching yourself, and must disable the source/destination check.
 
-- Lets a private subnet reach the internet
-- One direction only: private subnet **==>** internet
-- Redundant within an AZ
-- Bandwidth starts at 5 Gbps and currently scales to 45 Gbps
-- No patching needed
-- Not associated with a Security Group
-- Gets a public IP address automatically
+## Security groups vs network ACLs
 
-## VPC Endpoints (AWS PrivateLink)
+| | Security group | Network ACL |
+|---|---|---|
+| Attached to | ENI (instance, RDS, Lambda in VPC, etc.) | Subnet |
+| Rules | Allow only | Allow and deny |
+| State | **Stateful**: return traffic is allowed automatically | **Stateless**: return traffic needs its own rule |
+| Evaluation | All rules are evaluated together | Rules evaluated in number order, first match wins |
+| Default | New SG: no inbound, all outbound allowed | Default NACL allows everything; a new custom NACL denies everything |
+| Can reference | CIDRs, other security groups, prefix lists | CIDRs only |
 
-- Reach AWS services privately from a private subnet: no public IP, IGW, NAT Gateway, VPC Peering or Route Tables needed
-- Two types
-  - Interface endpoints
-  - Gateway endpoints (S3 and DynamoDB)
-- Must be used with Network Load Balancer & ENI
+Security group details:
 
-## VPC Flow logs
+- Up to 5 security groups per ENI by default (quota can be raised to 16).
+- Referencing another SG instead of an IP range is the usual way to say "the app tier can reach the database tier" without hard-coding IPs.
+- Changes apply immediately, including on running instances.
 
-- Capture IP traffic info in and out of network interfaces in a VPC
-- Can be created for a VPC, a subnet or a network interface
-- Track the logs
-- Can't be tagged like other resources
-- Contain source and destination IP addresses
+Network ACL details:
 
-## Difference between Security Groups and NACLs
+- One NACL per subnet; one NACL can be shared by many subnets.
+- Because NACLs are stateless, allow the **ephemeral port range** (`1024-65535`) for return traffic, or connections will hang.
+- Use NACLs for coarse subnet-wide rules, mostly to block a specific IP range. Do the fine-grained work in security groups.
 
-- SGs attach to a specific resource; NACLs attach to a subnet
-- SGs can't explicitly deny; NACLs can
-- SGs are stateful; NACLs are stateless
+## VPC peering
 
-## Direct Connect (DX)
-
-- Dedicated network connection from on-premise to AWS
-- Two types
-  - Dedicated connection ??
-  - Hosted connection ??
-- Useful for high-throughput workloads and when you need a stable, reliable, secure connection
-
-## Site-To-Site (VPN Connection)
-
-- Uses IPSec for **encrypted** connectivity between your intranet and Amazon VPC over the internet
-- Set up in minutes. Good if you need it now, have low-to-modest bandwidth needs and can live with the variability of internet-based connectivity
-- **Customer Gateway**: on the on-premise side
-- **Virtual Private Gateway**: on the AWS side
-
-## AWS Wavelength
-
-- Embeds AWS compute and storage inside 5G networks: mobile edge computing for building, deploying and scaling ultra-low-latency apps
-
-## Bastion (Jumpbox)
-
-- SSH access to a private subnet
-
-## Endpoints
-
-### Interface Endpoints
-
-- **Elastic Network Interfaces (ENI)** with a private IP address
-- Entry point for traffic going to a supported service
-
-### Gateway Endpoints
-
-- Target for a specific route in the route table
-- Only **DynamoDB** and **S3**
-
-## CloudHub
-
-- Connects multiple sites
-- Low cost, easy to manage
-- Runs over the public network, but all traffic between the Customer Gateway and AWS VPN CloudHub is encrypted
+- Private connection between two VPCs, in the same or different accounts and Regions. Traffic stays on the AWS network; inter-Region traffic is encrypted.
+- **No transitive routing:** if A peers with B and B with C, A can't reach C through B. You need a direct A–C peering.
+- CIDRs must not overlap.
+- Add routes on both sides and open the security groups. You can reference a peer VPC's security group within the same Region.
+- Fine for a few VPCs. For many, a full mesh gets unmanageable: use a transit gateway.
 
 ## Transit Gateway
 
-- Connects VPCs and on-premise networks through one central hub (single gateway)
-- Scales elastically with traffic volume
-- Routes at **layer 3**: packets go to a next-hop attachment based on their destination IP
+- A regional hub that connects VPCs, VPNs and Direct Connect gateways. Each network attaches once instead of peering with every other one.
+- Routes at layer 3 using its own route tables, which also let you segment traffic (for example, keep prod and dev VPCs apart).
+- Supports transitive routing, inter-Region peering between transit gateways, and sharing across accounts with Resource Access Manager.
+- Costs more than peering (per attachment-hour plus per GB), so peering still wins for two or three VPCs.
 
-## Egress-only Internet Gateway
+## VPC endpoints
 
-- IPv6 only
-- Like a NAT Gateway, but for IPv6
+Endpoints let resources in a private subnet reach AWS services (S3, DynamoDB, SQS, etc.) without going through the internet or a NAT gateway. See [VPC Endpoints](./01-VpcEndpoints.md).
+
+## VPC Flow Logs
+
+- Record metadata about IP traffic: source/destination IP and port, protocol, bytes, packets and whether it was ACCEPTed or REJECTed. They don't capture packet contents.
+- Can be enabled for a VPC, a subnet or a single ENI.
+- Delivered to CloudWatch Logs, S3 or Amazon Data Firehose. Query them with CloudWatch Logs Insights or Athena.
+- Useful for debugging: a REJECT on inbound points at a security group or NACL; an inbound ACCEPT with an outbound REJECT usually means a stateless NACL is missing the return rule.
+
+## Hybrid connectivity
+
+| Option | What it is | Use it when |
+|---|---|---|
+| **Site-to-Site VPN** | IPsec tunnels over the internet between your customer gateway and a virtual private gateway or transit gateway. Each connection has **2 tunnels** for redundancy. | You need connectivity quickly, at modest bandwidth, and can live with internet variability. |
+| **Client VPN** | Managed OpenVPN endpoint for individual laptops. | Remote users need access to the VPC. |
+| **Direct Connect (DX)** | Private physical link from your data center to AWS through a DX location. **Dedicated** connections are 1, 10, 100 or 400 Gbps ports; **hosted** connections come in smaller sizes through an AWS partner. | You need steady bandwidth, predictable latency or lower data-transfer cost. Takes weeks to set up. |
+| **VPN CloudHub** | Several sites connect by VPN to one virtual private gateway and can reach each other through it (hub and spoke). | Cheap connectivity between branch offices. |
+
+Direct Connect notes:
+
+- Traffic over DX is **not encrypted** by default. Use MACsec (on supported dedicated connections) or run a Site-to-Site VPN over DX.
+- A **Direct Connect gateway** lets one DX connection reach VPCs in many Regions.
+- For resilience, use two connections at two DX locations, or keep a Site-to-Site VPN as a backup path.
+
+## Other pieces
+
+- **Egress-only internet gateway:** the IPv6 equivalent of a NAT gateway. It allows outbound IPv6 connections and blocks inbound ones.
+- **Bastion host:** an instance in a public subnet that you SSH into to reach private instances. Prefer **Systems Manager Session Manager**: no open inbound port, no SSH keys to manage, and every session is logged.
+- **AWS Wavelength:** AWS compute placed inside telecom 5G networks, for ultra-low-latency mobile apps.
+
+## Gotchas
+
+- The VPC CIDR is hard to change later. Pick a range big enough and unique across your organization.
+- A single NAT gateway is a single-AZ point of failure.
+- NAT gateway data processing is a common surprise on the bill.
+- If an instance can't reach the internet, check in order: route table, public IP, security group, NACL (both directions), and OS firewall.

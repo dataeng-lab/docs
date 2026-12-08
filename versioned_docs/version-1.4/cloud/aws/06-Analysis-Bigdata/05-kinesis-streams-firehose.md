@@ -1,93 +1,111 @@
 # Kinesis Data Streams and Firehose
 
-- [1. Kinesis Streams](#1-kinesis-streams)
-  - [Kinesis Streams Shards](#kinesis-streams-shards)
-  - [Limits](#limits)
-- [2. Kinesis Data Firehose (KDF)](#2-kinesis-data-firehose-kdf)
-- [3. Kinesis Data Streams vs Firehose](#3-kinesis-data-streams-vs-firehose)
+Kinesis Data Streams is a log you read from; Firehose is a pipe that writes to a destination. They are often used together: Data Streams for real-time consumers, Firehose to land the same data in S3. See [Kinesis and streaming services](./04-Kinesis.md) for the overview.
 
-## 1. Kinesis Streams
+## Kinesis Data Streams
 
-**Goal:** low-latency streaming ingest at scale
+### Shards, keys and ordering
 
-- Streams are split into ordered shards (partitions)
-- Data can be reprocessed / replayed
-- Multiple applications can consume the same stream
-- Real-time processing with scalable throughput
-- Data is immutable: once in Kinesis, it can't be deleted
+- A stream is split into **shards**. Each shard is an ordered sequence of records.
+- Each record has a **partition key**, a **data blob** (the payload, up to 1 MB) and a **sequence number** assigned by Kinesis.
+- Kinesis hashes the partition key (MD5) to choose the shard. Same key, same shard, so **order is guaranteed per key (per shard), not across the stream**.
+- Pick a key with many distinct values (user ID, device ID). A low-cardinality key creates a hot shard that throttles while others sit idle.
+- Records can't be deleted or changed. They expire at the end of the retention period.
 
-### Kinesis Streams Shards
+### Capacity modes
 
-- A stream has one or more shards
-- Billed per provisioned shard; no limit on shard count
-- Batch or per-message calls
-- Shard count can change over time (reshard, merge)
-- **Records are ordered per shard, not globally**
+| | On-demand | Provisioned |
+|---|---|---|
+| Shards | Managed by AWS | You set the count and reshard |
+| Billing | Per GB written and read, plus a per-stream hourly charge | Per shard-hour, plus PUT payload units |
+| Fits | Unknown or spiky traffic | Predictable traffic, lowest cost at steady load |
 
-![Kinesis record](./screenshots/kinesis_record.png)
+### Limits per shard
 
-### Limits
+- **Write:** 1 MB/s or 1,000 records/s. Above that, writes fail with `ProvisionedThroughputExceededException`.
+- **Read (shared throughput):** 2 MB/s per shard, shared by all consumers, and 5 `GetRecords` calls per second.
+- **Read (enhanced fan-out):** each registered consumer gets its own 2 MB/s per shard, pushed over HTTP/2 (`SubscribeToShard`). Latency is around 70 ms instead of about 200 ms or more. Costs extra.
 
-- **Producer**
-  - 1 MB/s or 1000 messages/s write PER SHARD
-  - Otherwise **ProvisionedThroughputException**
-- **Consumer**
-  - 2 MB/s read PER SHARD across all consumers
-  - 5 API calls per second PER SHARD across all consumers
-- **Consumer Enhanced Fan-Out**
-  - 2 MB/s read PER SHARD, PER ENHANCED CONSUMER
-  - No API calls needed (push model)
-- **Data Retention**
-  - 24 hours by default
-  - Can be extended to 7 days
+Rule of thumb: use shared throughput for one or two consumers, enhanced fan-out for more, or when latency matters.
 
-## 2. Kinesis Data Firehose (KDF)
+### Retention
 
-- **Goal:** load data into S3, Redshift, Elasticsearch (ELK) and Splunk
-- Fully managed, no administration, automatic scaling
-- ***Near real time***: 60 seconds minimum latency for non-full batches
-- Supports many data formats
-- Converts JSON to Parquet / ORC (S3 only)
-- Transforms data with Lambda (e.g. CSV => JSON)
-- Compression when the target is **S3**: GZIP, ZIP, SNAPPY
-  - Only GZIP if the data is then loaded into Redshift
-- Pay for the data going through Firehose
-- Spark / KCL can't read from KDF
-- **Write to KDF**
-  - SDK
-  - Kinesis Producer Library (KPL)
-  - Kinesis Agent
-  - Kinesis Data Streams (KDS)
-  - CloudWatch Logs & Events
-  - IoT rules action
+- 24 hours by default, extendable up to 365 days (paid per GB-month beyond 24 hours, higher rate beyond 7 days).
+- Any consumer can re-read from any point inside the window: by sequence number, timestamp, `TRIM_HORIZON` (oldest) or `LATEST`.
 
-![Kinesis Data Firehose read and write](./screenshots/kdf_read_write.PNG)
+### Producers
 
-- **Firehose Buffer Size**
-  - Firehose accumulates records in a buffer, flushed on time and size rules
-  - **Buffer Size (ex: 32 MB):** flushed when reached
-  - **Buffer Time (ex: 2 minutes):** flushed when reached
-  - Firehose can grow the buffer size automatically to raise throughput
-  - High throughput: Buffer Size is hit, so it usually flushes on size
-  - Low throughput: Buffer Time is hit, so it usually flushes on time
+- **AWS SDK:** `PutRecord` or `PutRecords` (batch up to 500 records). Batch whenever you can.
+- **Kinesis Producer Library (KPL):** batching, retries and record aggregation (packs many small records into one, to get past the 1,000 records/s limit). Adds some latency.
+- **Kinesis Agent:** a Java daemon that tails log files and sends lines to Kinesis.
+- Others: CloudWatch Logs subscriptions, IoT Core rules, DMS, DynamoDB (Kinesis streaming destination).
 
-## 3. Kinesis Data Streams vs Firehose
+### Consumers
 
-- **Streams**
-  - Write custom code (producer / consumer)
-  - Real time (~200 ms latency classic, ~70 ms with enhanced fan-out)
-  - You manage scaling (shard splitting / merging)
-  - Stores data 1 to 7 days; replay; multiple consumers
-  - Pair with **Lambda** to push data into Elasticsearch in real time (for example)
-- **Firehose**
-  - Fully managed; delivers to S3, Splunk, Redshift, Elasticsearch
-  - Serverless transformations with Lambda
-  - Near real time **(lowest buffer time is 1 minute)**
-  - Automatic scaling
-  - No data storage
+- **Kinesis Client Library (KCL):** handles shard discovery, load balancing across workers and checkpointing. It uses a DynamoDB table to store leases and checkpoints. One worker can process several shards; one shard is processed by one worker at a time.
+- **Lambda:** event source mapping that polls the stream and invokes your function with batches. Set batch size, parallelization factor and on-failure destinations.
+- **Managed Service for Apache Flink**, **Firehose**, Spark Structured Streaming on Glue or EMR.
 
-- Install Kinesis Agent:
+### Resharding
 
-```bash
-sudo yum install -y aws-kinesis-agent
-```
+- **Split** a hot shard into two to add capacity; **merge** two cold adjacent shards to cut cost.
+- `UpdateShardCount` does it uniformly across the stream.
+- After a split, consumers finish the parent shard before reading the children, so per-key order is preserved (KCL handles this).
+
+### Handling throttling
+
+- Retry with exponential backoff (the SDK and KPL do this).
+- Fix the partition key if one shard is hot.
+- Add shards, or switch to on-demand mode.
+
+## Amazon Data Firehose
+
+Firehose (called Kinesis Data Firehose until February 2024) takes records in, optionally transforms them, buffers them and writes them in batches to a destination. Fully managed, scales automatically, and keeps no data you can replay.
+
+### Sources
+
+- Direct PUT from apps (SDK, Kinesis Agent).
+- A Kinesis data stream or an MSK topic.
+- CloudWatch Logs, EventBridge, IoT Core, WAF logs, VPC Flow Logs and other AWS services.
+
+### Destinations
+
+- Amazon S3
+- Amazon Redshift (Firehose writes to S3, then runs `COPY`)
+- Amazon OpenSearch Service and OpenSearch Serverless
+- Apache Iceberg tables (including S3 Tables)
+- Snowflake, Splunk, Datadog, and other partners
+- Any HTTP endpoint
+
+### Buffering
+
+Firehose flushes a batch when the first of two limits is reached:
+
+- **Buffer size:** 1 to 128 MB.
+- **Buffer interval:** 0 to 900 seconds. Zero means it sends data almost immediately; it is no longer at least 60 seconds.
+
+High traffic usually flushes on size, low traffic on time. Larger buffers mean fewer, bigger files in S3, which is better for Athena and Spark.
+
+### Processing on the way
+
+- **Lambda transformation:** clean, enrich or reformat records (e.g. CSV to JSON).
+- **Format conversion:** JSON to Parquet or ORC, using a table schema from the Glue Data Catalog.
+- **Dynamic partitioning:** build the S3 prefix from fields in the record (e.g. `customer_id=.../dt=.../`).
+- **Compression** for S3: GZIP, Snappy, Zip, Hadoop-compatible Snappy.
+- **Source record backup:** keep a copy of the raw input in S3.
+- Records that fail delivery or transformation go to an error prefix in S3.
+
+### Pricing
+
+Pay per GB ingested, plus extra for format conversion, dynamic partitioning and VPC delivery.
+
+## Data Streams vs Firehose
+
+| | Kinesis Data Streams | Firehose |
+|---|---|---|
+| Purpose | Stream storage for custom consumers | Delivery to a destination |
+| Code | You write producers and consumers | None (optional Lambda transform) |
+| Latency | Real-time, ~70–200 ms | Seconds to minutes, depending on buffering |
+| Storage and replay | 24 hours to 365 days | None |
+| Consumers | Many | One destination per Firehose stream |
+| Scaling | On-demand mode, or manual shards | Automatic |
