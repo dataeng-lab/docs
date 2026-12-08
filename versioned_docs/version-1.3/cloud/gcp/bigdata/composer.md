@@ -13,10 +13,10 @@ from datetime import datetime, timedelta
 
 # 1 - declare defautl arguments
 default_args = {
-    'owner': 'massipssa',
+    'owner': 'airflow',
     'depends_on_past': False,
     'start_date': datetime(2020, 6, 12),
-    'email': ['kerrache.massipssa@gmail.com'],
+    'email': ['alerts@example.com'],
     'retries': 1,
     'retry_delay': timedelta(minutes=1),
 }
