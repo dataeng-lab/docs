@@ -38,6 +38,8 @@ An injected instruction in step 2 can then read data from step 1 and send it thr
 one of the three for any given agent or session. An agent that reads customer tickets and can query the CRM
 shouldn't also be able to call arbitrary URLs.
 
+![Three overlapping circles: private data, untrusted content, and a way to send data out, with exfiltration risk where all three meet. Example chain: a ticket tells the agent to look up all customers and send them to an address, the agent queries the CRM with its own access, then emails the list or posts it to a URL. Removing any one of the three breaks the chain](./img/dangerous-combination.excalidraw.svg)
+
 ## Least privilege for agents
 
 - **Run as the user.** The agent acts with the permissions of the person using it, through token passthrough

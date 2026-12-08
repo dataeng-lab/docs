@@ -62,6 +62,8 @@ def run_agent(task: str) -> str:
     raise RuntimeError("Agent stopped: step limit reached")
 ```
 
+![The agent loop: the task goes to the LLM with the tool list. If the response contains tool calls, your code runs the tools, appends the results or errors to the messages and calls the LLM again. If not, the answer is returned. After MAX_STEPS iterations the loop stops with an error](./img/agent-loop.excalidraw.svg)
+
 Things to notice:
 
 - **The step limit is not optional.** Without it, a confused agent loops forever and you pay for every
