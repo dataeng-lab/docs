@@ -14,6 +14,8 @@ An **embedding** is a fixed-length list of numbers (a vector) that an embedding 
 text, an image, or another object. Typical sizes are a few hundred to a few thousand dimensions. The model is
 trained so that items with similar meaning get vectors that are close to each other.
 
+![An embedding model turns each input into a vector of the same fixed length. "How do I get my money back?" and "Refund policy" get similar numbers and land close together in vector space, while "Parquet file format" lands far away](./img/embeddings.excalidraw.svg)
+
 Closeness is measured with:
 
 - **Cosine similarity**: the angle between two vectors, ignoring their length. The most common choice for text.
