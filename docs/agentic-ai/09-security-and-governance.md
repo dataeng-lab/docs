@@ -81,10 +81,14 @@ Every call to a hosted model sends data to a third party. Before data flows:
 
 ## Audit
 
-For every agent action you should be able to answer: who asked, what the agent did, which tools it called with
-which arguments, which data it read, and what it returned. The [traces](./08-evaluation-and-observability.md#tracing)
-you keep for debugging cover most of this. Make sure they're retained long enough for your compliance needs and
-protected from modification.
+For every agent action you should be able to answer: 
+- Who asked, 
+- What the agent did
+- Which tools it called with which arguments
+- Which data it read
+- And what it returned.
+
+The [traces](./08-evaluation-and-observability.md#tracing) you keep for debugging cover most of this. Make sure they're retained long enough for your compliance needs and protected from modification.
 
 ## Supply chain
 
