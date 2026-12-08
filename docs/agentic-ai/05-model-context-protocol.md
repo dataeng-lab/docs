@@ -15,10 +15,7 @@ warehouse, the catalog, the orchestrator, the data quality tool.
 
 ## Architecture
 
-```text
-Host application (chat assistant, IDE, custom agent)
-  └── MCP client  ──(one connection per server)──►  MCP server  ──►  warehouse, catalog, API...
-```
+![The host application runs the LLM and the agent loop, with one MCP client per server. Each client connects to one MCP server over stdio or Streamable HTTP, and each server talks to a real system: the warehouse, the data catalog or the orchestrator](./img/mcp-architecture.excalidraw.svg)
 
 - The **host** is the application the user interacts with. It runs the LLM loop.
 - The **client** is the part of the host that speaks MCP to one server.

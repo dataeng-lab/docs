@@ -48,6 +48,8 @@ meet most often:
 | **IVF** | Vectors are grouped into clusters; a query only scans the closest clusters | Lighter on memory, faster to build; accuracy depends on how many clusters you probe |
 | **Quantization** (PQ, scalar, binary) | Compresses vectors to fewer bits | Cuts memory several times over, at some cost in accuracy; often combined with HNSW or IVF |
 
+![Exact search compares the query with all 14 vectors and returns the true 3 nearest. ANN with an IVF index compares it only with the 5 vectors in the closest cluster: much faster, but it misses one true neighbour in a skipped cluster, so recall is 2 of 3](./img/nearest-neighbour-search.excalidraw.svg)
+
 The quality measure for ANN is **recall**: the share of the true nearest neighbours the index actually returns.
 Every index has parameters that trade recall against latency (`ef_search` for HNSW, `nprobe` for IVF). Measure
 recall on your data instead of trusting defaults.
@@ -107,6 +109,8 @@ this user may read. How the store applies filters matters:
   selective, you can end up with 1 result out of the 5 you asked for, or none.
 - **Pre-filtering** (or filtering during the index walk) applies the filter while searching, so you get *k*
   results that all match. Check that your store does this, especially for permission filters.
+
+![Post-filtering: the vector search returns the top 5 documents, then drops those not in tenant acme, leaving 1 of the 5 requested results. Pre-filtering: the search only considers acme documents, so it returns 5 results that all match](./img/vector-filtering.excalidraw.svg)
 
 Keep filter fields (tenant, permissions, dates, document type) as metadata next to the vector, not in a separate
 system you join afterwards.

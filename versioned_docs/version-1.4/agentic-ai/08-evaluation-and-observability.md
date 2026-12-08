@@ -78,6 +78,8 @@ step inside it, such as retrieval, each LLM call, and each tool call. For every 
 When a user reports a wrong answer, the trace shows whether retrieval missed the right document, a tool
 returned an error, or the model ignored the context, instead of leaving you to guess.
 
+![A 7.8-second trace for the question "Why did revenue drop yesterday?", with spans on a time axis: vector search, LLM call 1, a run_sql tool call that fails because a column does not exist, LLM call 2 that fixes the query, a successful run_sql call returning 31 rows, and LLM call 3 with the final answer. Each span shows what was recorded, such as tokens, prompt version and the error](./img/trace-spans.excalidraw.svg)
+
 OpenTelemetry has semantic conventions for generative AI spans, and dedicated tools (Langfuse, LangSmith, Arize
 Phoenix, MLflow Tracing, and others) store and display traces. Whatever you use, export traces to your
 warehouse as well. Questions like "cost per tenant per day" or "which tool fails most after the last release"

@@ -45,6 +45,8 @@ Preventing it is a data modeling job: keep history (slowly changing dimensions, 
 [Iceberg time travel](../data/06-apache-iceberg/05-time-travel-and-branching.md)), and join features **as of**
 each example's timestamp.
 
+![Timeline for one training example with a prediction time of 1 June. orders_last_90d, computed from 1 March to 31 May, is correct. total_orders computed over the full history, and refund_reason filled in during July, use data from after the prediction time: that is leakage. The label, whether the customer churned in June, lies after the prediction time](./img/point-in-time.excalidraw.svg)
+
 ## Training-serving skew
 
 **Training-serving skew** happens when a feature is computed one way for training (a Spark job over the
