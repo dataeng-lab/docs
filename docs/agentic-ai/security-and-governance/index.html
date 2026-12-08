@@ -10,7 +10,7 @@
 
 
 <link rel="search" type="application/opensearchdescription+xml" title="DataEngLab Docs" href="/opensearch.xml"><link rel="stylesheet" href="/assets/css/styles.9b1e3385.css">
-<script src="/assets/js/runtime~main.dc3f0feb.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.5f267257.js" defer="defer"></script>
 <script src="/assets/js/main.1348be51.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -86,10 +86,15 @@ output cache, long-term memory and the trace store, not only the source tables. 
 to chunks makes this possible.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="audit">Audit<a href="#audit" class="hash-link" aria-label="Direct link to Audit" title="Direct link to Audit" translate="no">​</a></h2>
-<p>For every agent action you should be able to answer: who asked, what the agent did, which tools it called with
-which arguments, which data it read, and what it returned. The <a class="" href="/docs/agentic-ai/evaluation-and-observability#tracing">traces</a>
-you keep for debugging cover most of this. Make sure they&#x27;re retained long enough for your compliance needs and
-protected from modification.</p>
+<p>For every agent action you should be able to answer:</p>
+<ul>
+<li class="">Who asked</li>
+<li class="">What the agent did</li>
+<li class="">Which tools it called with which arguments</li>
+<li class="">Which data it read</li>
+<li class="">What it returned</li>
+</ul>
+<p>The <a class="" href="/docs/agentic-ai/evaluation-and-observability#tracing">traces</a> you keep for debugging cover most of this. Make sure they&#x27;re retained long enough for your compliance needs and protected from modification.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="supply-chain">Supply chain<a href="#supply-chain" class="hash-link" aria-label="Direct link to Supply chain" title="Direct link to Supply chain" translate="no">​</a></h2>
 <p>Models, MCP servers, agent frameworks and their plugins are dependencies with access to your data. Pin
 versions, review what you install, prefer official and maintained sources, and keep an inventory of which
