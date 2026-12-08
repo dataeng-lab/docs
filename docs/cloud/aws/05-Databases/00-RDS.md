@@ -1,92 +1,111 @@
 # Relational Database Service (RDS)
 
-- [Storage Auto Scaling](#storage-auto-scaling)
-- [Multi-AZ](#multi-az)
-- [Read replicas](#read-replicas)
-- [RDS Custom](#rds-custom)
-- [Encryption](#encryption)
-- [Backups](#backups)
-- [RDS \& Aurora Security](#rds--aurora-security)
-- [Scaling](#scaling)
-- [RDS Proxy](#rds-proxy)
+RDS runs a relational database engine for you. AWS handles provisioning, patching, backups, failover and storage scaling. You still choose the instance size, design the schema and tune queries. Use it when you want a standard SQL database without running the servers yourself.
 
-## Storage Auto Scaling
+Engines: **MySQL, PostgreSQL, MariaDB, Oracle, SQL Server and Db2**. Aurora is a separate, AWS-built engine: see [Aurora](./01-Aurora.md).
 
-- Grows the RDS instance's storage automatically when free space runs low
-- You must set a Maximum Storage Threshold (upper limit for DB storage)
-- Storage is modified automatically if:
-  - Free storage is under 10 %
-  - Low storage lasts at least 5 minutes
-  - 6 hours have passed since the last modification
+## What you manage vs what AWS manages
 
-## Multi-AZ
+| AWS | You |
+|---|---|
+| Hardware, OS, engine installation and patching (in your maintenance window) | Instance class and storage type |
+| Automated backups and point-in-time restore | Schema, indexes, queries, parameter groups |
+| Multi-AZ failover | Security groups, IAM, encryption choices |
+| Storage autoscaling (if enabled) | Scaling compute (resize the instance) |
 
-- Exact copy of your database in another AZ, for disaster recovery
-- On failure, RDS fails over to the standby automatically
+No SSH or OS access, except on RDS Custom.
+
+## High availability: Multi-AZ
+
+| | Multi-AZ DB instance | Multi-AZ DB cluster |
+|---|---|---|
+| Standbys | 1, in another AZ | 2, in two other AZs |
+| Replication | Synchronous | Semi-synchronous |
+| Standbys readable? | No, they only take over on failure | Yes, through a reader endpoint |
+| Failover time | Usually 1–2 minutes | Usually under 35 seconds |
+| Engines | All | MySQL and PostgreSQL |
+
+- Failover is automatic (AZ outage, instance failure, OS patching). The DNS endpoint moves to the new primary, so apps reconnect to the same name.
+- You can convert a single-AZ instance to Multi-AZ without downtime (RDS takes a snapshot and restores it as the standby).
+- Multi-AZ is for availability, not read scaling (except the cluster flavour).
 
 ## Read replicas
 
-- Read-only copies of the primary database
-- Boost performance for read-heavy workloads by taking load off the primary
-- **Within AZ**, **cross-AZ** or **cross-region**
-- Can be promoted to standalone databases
-- Require automatic backups
-- **Up to 5 replicas** per database
-- Each replica has its own DNS endpoint
-- Asynchronous replication
+- Asynchronous copies used to scale reads (reports, analytics, read-heavy APIs). Reads can be slightly stale.
+- Up to **15** replicas for MySQL, MariaDB and PostgreSQL; **5** for Oracle and SQL Server.
+- Same AZ, cross-AZ or cross-Region. Each replica has its own endpoint, so the app must send reads there itself.
+- A replica can be promoted to a standalone database (manual DR, or splitting a database off).
+- Requires automated backups on the source.
+- Replication inside a Region is free; cross-Region replication pays for data transfer.
+- A replica can itself be Multi-AZ.
 
-## RDS Custom
+## Storage
 
-- Oracle and SQL Server only
-- Full access to the underlying OS
-- Turn off automation mode before working on the OS, and take a snapshot first
+- Types: General Purpose SSD (gp2, gp3) and Provisioned IOPS SSD (io1, io2) for I/O-heavy workloads. Magnetic is legacy.
+- **Storage autoscaling** grows storage when free space runs low. You set a maximum threshold. It triggers when:
+  - free space is below 10% of allocated storage,
+  - the low-storage condition has lasted at least 5 minutes,
+  - at least 6 hours have passed since the last storage change.
+- Storage can grow but never shrink.
 
-## Encryption
+## Backups and restore
 
-- At-rest encryption available for all RDS engines
-- Also encrypts automated backups, snapshots and read replicas
+- **Automated backups:** daily snapshot plus transaction logs, giving point-in-time restore (to within about 5 minutes) over the retention period. Retention is 0–35 days; 0 disables them. The console default is 7 days.
+- **Manual snapshots:** taken when you want, kept until you delete them, even after the database is deleted.
+- Backup storage is free up to the size of your provisioned storage in the Region; beyond that you pay per GB.
+- A restore always creates a **new** DB instance with a new endpoint.
+- You can copy snapshots across Regions and share them with other accounts.
+- Backups can briefly increase latency on single-AZ instances; on Multi-AZ they're taken from the standby.
 
-## Backups
+## Security
 
-- Automated backups
-  - Retention: **1 to 35 days**
-  - Store transaction logs throughout the day
-  - Enabled by default
-  - All data stored in S3
-  - No extra charge for backup storage
-  - Storage I/O may be suspended during backup
-- Manual snapshots
-  - Taken by the user
-  - Persist even after the original RDS instance is deleted
-
-## RDS & Aurora Security
-
-- **At-rest encryption**
-  - Master and replica encryption with AWS KMS must be set at launch
-  - Unencrypted master means unencrypted read replicas
-  - To encrypt an unencrypted database: take a DB snapshot and restore it as encrypted
-- **In-flight encryption**
-  - TLS-ready by default; use the AWS TLS root certificate on the client
-- **IAM Authentication**
-  - Connect with IAM roles instead of username/password
-- **Security Groups**
-  - Control network access to RDS / Aurora
-- No SSH, except on RDS Custom
-- Audit logs can be sent to CloudWatch Logs for longer retention
+- **Network:** put databases in private subnets and allow access only from the app's security group.
+- **Encryption at rest** with KMS. It must be chosen **at creation**. Snapshots, automated backups and read replicas of an encrypted instance are encrypted too; an unencrypted primary can't have encrypted replicas.
+- To encrypt an existing database: snapshot it, copy the snapshot with encryption on, restore from the copy, then switch the app over.
+- **In transit:** TLS is supported on all engines. Use the AWS root certificate bundle on the client, and enforce TLS with a parameter (for example `rds.force_ssl` on PostgreSQL).
+- **IAM database authentication** (MySQL, MariaDB, PostgreSQL): connect with a short-lived token instead of a password.
+- **Secrets Manager** can store and rotate the master password (RDS manages it for you if you choose that option).
+- Audit and engine logs can be published to CloudWatch Logs.
 
 ## Scaling
 
-- Vertical scaling
-- Scaling storage
-- Read replicas
-- Aurora serverless
+- **Vertical:** change the instance class. Causes a short outage (or a failover on Multi-AZ).
+- **Storage:** grow it manually or with autoscaling.
+- **Reads:** add read replicas.
+- **Connections:** add RDS Proxy.
+- For unpredictable or spiky load, consider Aurora Serverless v2.
 
 ## RDS Proxy
 
-- Middleman between your app and RDS
-- Handles all network traffic, including opening, maintaining and closing connections
-- Needs fewer connections, so less DB load
-- Simplifies application logic
-- Enforces IAM authentication for the DB and stores credentials securely in AWS Secrets Manager
-- Works with PostgreSQL, MySQL or Aurora
-- Serverless, autoscaling, highly available (multi-AZ)
+- A managed connection pooler between your app and the database. It keeps a pool of database connections and shares them across many client connections.
+- Main use: Lambda or other apps that open and close lots of short connections, which would otherwise exhaust the database.
+- Cuts failover time (it keeps client connections open and reconnects to the new primary).
+- Can require IAM authentication from clients and read database credentials from Secrets Manager.
+- Works with MySQL, PostgreSQL, MariaDB, SQL Server and Aurora. Serverless, Multi-AZ, only reachable from inside the VPC.
+
+## Blue/Green deployments
+
+- Creates a staging copy (green) of your production database (blue), kept in sync by replication.
+- Test major version upgrades, schema changes or parameter changes on green, then switch over. Switchover usually takes about a minute and keeps the same endpoints.
+
+## RDS Custom
+
+- RDS with access to the underlying OS and database, for apps that need custom patches, agents or settings.
+- Pause automation before changing the OS, and take a snapshot first.
+
+:::note
+RDS Custom for Oracle is in sunset: AWS announced it on March 31, 2026, and support ends on **March 31, 2027**. RDS Custom for SQL Server is still available. Move Oracle workloads to standard RDS for Oracle or to Oracle on EC2.
+:::
+
+## Monitoring
+
+- CloudWatch metrics for CPU, memory, storage, IOPS, connections and replica lag.
+- **Enhanced Monitoring:** OS-level metrics every 1–60 seconds.
+- **CloudWatch Database Insights** (which absorbed Performance Insights): shows database load and the top SQL statements and wait events behind it.
+
+## Gotchas
+
+- Encryption can't be switched on later without a snapshot-and-restore.
+- Restores create new endpoints; update your connection strings or use a DNS name you control.
+- Maintenance windows can restart the instance. Pick a quiet slot.
+- A stopped RDS instance starts again automatically after 7 days.
