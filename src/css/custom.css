@@ -104,6 +104,26 @@
   background-color: var(--del-code-inline-bg);
 }
 
+/* ---------- Announcement bar ---------- */
+.theme-announcement-bar {
+  /* Fixed dark purples so white text stays readable in both themes */
+  background: linear-gradient(90deg, #503ef3, #9333ea);
+  color: #ffffff;
+  border-bottom: none;
+  font-weight: 500;
+}
+
+.theme-announcement-bar a {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.theme-announcement-bar button {
+  color: #ffffff;
+}
+
 /* ---------- Sidebar ---------- */
 .theme-doc-sidebar-container {
   border-right-color: var(--del-border) !important;
