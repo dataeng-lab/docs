@@ -73,7 +73,7 @@ const config: Config = {
     // Replace with your project's social card
     image: 'img/docusaurus-social-card.jpg',
     navbar: {
-      //title: 'DataEngLab',
+      title: 'Docs',
       logo: {
         alt: 'DataEngLab',
         src: 'img/dataenglab-logo.png',
