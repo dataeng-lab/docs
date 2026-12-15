@@ -72,6 +72,12 @@ const config: Config = {
   themeConfig: {
     // Replace with your project's social card
     image: 'img/docusaurus-social-card.jpg',
+    announcementBar: {
+      id: 'practice_on_dataenglab',
+      content:
+        'Ready to put this into practice? Try the hands-on exercises on <a target="_blank" rel="noopener noreferrer" href="https://dataenglab.com/">dataenglab.com</a> →',
+      isCloseable: true,
+    },
     navbar: {
       title: 'Docs',
       logo: {
