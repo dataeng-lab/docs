@@ -74,6 +74,20 @@
   height: 30px;
 }
 
+/* "Docs" label shown next to the logo */
+.navbar__brand .navbar__title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ifm-color-primary);
+  background-color: var(--del-code-inline-bg);
+  border: 1px solid var(--del-border);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  line-height: 1.4;
+}
+
 .navbar__link {
   font-weight: 500;
   border-radius: 6px;
