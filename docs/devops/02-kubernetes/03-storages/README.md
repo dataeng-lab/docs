@@ -166,7 +166,7 @@ spec:
 ```
 
 The snapshot contains what was on the disk at that moment, as after a power cut. Most databases recover from that, but
-their own backup tool is safer.
+their own backup tool is safer. See [Backup and restore](../25-backup/README.md).
 
 ## When a volume doesn't mount
 

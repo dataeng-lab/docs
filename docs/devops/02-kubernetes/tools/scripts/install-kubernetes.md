@@ -105,8 +105,9 @@ To start again on a machine, run `sudo kubeadm reset`. It deletes the cluster da
 This gives you a single control plane, so no high availability. For production, you'd also need:
 
 - three control plane nodes behind a load balancer,
-- etcd backups, tested,
+- [etcd backups](../../25-backup/README.md#etcd-snapshots), tested,
 - a storage driver, an [Ingress controller](../../05-services-ingress/README.md#ingress) and monitoring,
-- an upgrade every few months, one minor version at a time, since each version is supported for about a year.
+- an [upgrade](../../24-upgrades/README.md) every few months, one minor version at a time, since
+  each version is supported for about a year.
 
 That's what you pay a managed service for.

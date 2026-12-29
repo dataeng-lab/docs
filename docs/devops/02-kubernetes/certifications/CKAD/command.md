@@ -11,8 +11,8 @@ multiple-choice questions. You can use the official Kubernetes documentation dur
 | Domain | Weight | Pages to review |
 |---|---|---|
 | Application design and build | 20% | [Pod](../../01-basics/controllers/pod.md), [Job](../../01-basics/controllers/job.md), [Storage](../../03-storages/README.md) |
-| Application deployment | 20% | [Deployment](../../01-basics/controllers/deployment.md), [Helm](../../16-helm-chart/README.md) |
-| Observability and maintenance | 15% | [Probes](../../06-observability/README.md), [kubectl](../../01-basics/kubectl/README.md) |
+| Application deployment | 20% | [Deployment](../../01-basics/controllers/deployment.md), [Helm](../../16-helm-chart/README.md), [Kustomize](../../22-kustomize/README.md) |
+| Observability and maintenance | 15% | [Probes](../../06-observability/README.md), [kubectl](../../01-basics/kubectl/README.md), [Troubleshooting](../../23-troubleshooting/README.md) |
 | Environment, configuration and security | 25% | [Configuration](../../02-configuration/README.md), [Resources](../../07-resources/README.md), [RBAC](../../09-rbac/README.md), [Security](../../10-security/README.md), [Custom resources](../../11-crd/README.md) |
 | Services and networking | 20% | [Services and Ingress](../../05-services-ingress/README.md), [Network policies](../../15-network/README.md#network-policies) |
 
