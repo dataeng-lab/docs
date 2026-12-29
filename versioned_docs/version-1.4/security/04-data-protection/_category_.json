@@ -1,5 +1,0 @@
-{
-  "label": "Data Protection",
-  "position": 4,
-  "description": "Classify sensitive data, encrypt it at rest, de-identify it with masking and tokenization, and meet privacy regulations."
-}
