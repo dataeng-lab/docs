@@ -1,5 +1,0 @@
-{
-  "label": "Platform Security",
-  "position": 6,
-  "description": "Harden the systems data runs on: networks, Spark/Hadoop, Kafka, warehouses and lakehouses, and data APIs."
-}

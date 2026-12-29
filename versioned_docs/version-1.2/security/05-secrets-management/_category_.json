@@ -1,5 +1,0 @@
-{
-  "label": "Secrets Management",
-  "position": 5,
-  "description": "Keep credentials out of code and configs, rotate them, and issue short-lived secrets with Vault."
-}

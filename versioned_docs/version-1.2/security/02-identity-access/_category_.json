@@ -1,5 +1,0 @@
-{
-  "label": "Identity & Access",
-  "position": 2,
-  "description": "Authenticate people and services, and authorize what they can do with data: IAM, Kerberos, LDAP, OAuth2/OIDC and SSO."
-}
