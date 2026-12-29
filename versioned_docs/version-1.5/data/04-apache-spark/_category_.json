@@ -1,0 +1,5 @@
+{
+  "label": "Apache Spark",
+  "position": 4,
+  "description": "How Spark works and how to make it fast: architecture, execution plans, partitioning and joins, memory, tuning, and Structured Streaming."
+}

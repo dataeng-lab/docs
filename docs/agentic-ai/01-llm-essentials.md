@@ -68,11 +68,14 @@ A large window doesn't mean you should fill it:
 - Models use information less reliably when the relevant part is buried in a very long context.
 
 Sending the 5 most relevant paragraphs usually beats sending the whole document. That's the idea behind
-[RAG](./03-rag-pipelines.md).
+[RAG](./04-rag-pipelines.md).
 
 **Prompt caching** helps when many calls share the same beginning (a long system prompt, a schema description,
 a reference document). Providers can cache that prefix and bill it at a fraction of the price on later calls.
 To benefit, put the stable content first and the variable content last.
+
+Deciding what earns a place in the window is a topic of its own: see
+[Context engineering](./06-context-engineering.md).
 
 ## Sampling and determinism
 
@@ -82,7 +85,7 @@ classification, SQL generation) use a low temperature.
 
 Even at temperature 0, the same input isn't guaranteed to give the same output every time. Treat LLM output
 like data from an external system: validate it, store it, and don't assume a re-run reproduces it. If you need
-stable results, cache them (see [LLMs in data pipelines](./07-llms-in-data-pipelines.md)).
+stable results, cache them (see [LLMs in data pipelines](./09-llms-in-data-pipelines.md)).
 
 ## Structured output
 
@@ -123,7 +126,7 @@ Providers offer families of models at different sizes. Larger models reason bett
 instructions more reliably. Smaller ones are faster and much cheaper.
 
 A practical rule: build an evaluation set first (see
-[Evaluation and observability](./08-evaluation-and-observability.md)), then use the smallest model that passes
+[Evaluation and observability](./10-evaluation-and-observability.md)), then use the smallest model that passes
 it. A simple classification job rarely needs the largest model; an agent planning multi-step investigations
 often does. You can also mix them: a small model routes or filters, a large one handles the hard cases.
 

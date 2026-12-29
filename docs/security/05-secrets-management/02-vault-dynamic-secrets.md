@@ -8,6 +8,8 @@ Isolating secrets from code is standard practice: applications should get creden
 where they come from. **HashiCorp Vault** centralises secrets, and with its **database secrets engine** it can go
 further, generating a **unique, short-lived database user** for each application or job.
 
+For how Vault works in general, see [HashiCorp Vault](../../devops/03-vault.md).
+
 In this tutorial we configure Vault to issue dynamic credentials for PostgreSQL, then use them from Python.
 
 ## Why dynamic secrets

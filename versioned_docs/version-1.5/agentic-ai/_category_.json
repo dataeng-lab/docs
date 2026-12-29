@@ -1,0 +1,9 @@
+{
+  "label": "Agentic AI",
+  "position": 7,
+  "link": {
+    "type": "generated-index",
+    "description": "What a data engineer needs to know to build data for AI agents, expose a data platform to them safely, and use LLMs inside pipelines.",
+    "slug": "/agentic-ai"
+  }
+}

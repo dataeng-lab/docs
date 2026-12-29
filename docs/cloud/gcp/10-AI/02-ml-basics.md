@@ -1,6 +1,6 @@
 # Machine learning basics
 
-The core vocabulary behind the ML services on this site. Enough to choose a problem type, spot overfitting and read an evaluation report. For more background see [Machine learning background](../../../agentic-ai/10-machine-learning-background.md).
+The core vocabulary behind the ML services on this site. Enough to choose a problem type, spot overfitting and read an evaluation report. For more background see [Machine learning background](../../../agentic-ai/12-machine-learning-background.md).
 
 ![Supervised learning (classification, regression) and unsupervised learning (clustering, association, dimensionality reduction), with an example for each](./img/model_types.png)
 

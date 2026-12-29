@@ -2,6 +2,8 @@
 
 Terraform is the most common way to manage Google Cloud infrastructure as code. You declare **what** you want (a bucket, a dataset, a network) and Terraform works out **how** to get there by comparing the configuration with its state.
 
+This page covers what is specific to Google Cloud. For the language, state and modules, see the [Terraform section](../../../devops/01-terraform/01-introduction.md).
+
 ## Why use it
 
 - Resources are **linked by dependencies**: Terraform creates the network before the VM that uses it, and knows what to change when one input changes.

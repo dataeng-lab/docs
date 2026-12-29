@@ -1,0 +1,5 @@
+{
+  "label": "Apache Kafka",
+  "position": 5,
+  "description": "Apache Kafka explained: core concepts, producers and consumers, internals, Kafka Streams, Connect, Schema Registry, ksqlDB, security and day-to-day operations."
+}

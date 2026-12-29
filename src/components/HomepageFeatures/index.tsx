@@ -73,6 +73,23 @@ const featureList: FeatureItem[] = [
     ),
   },
   {
+    title: 'DevOps',
+    to: '/docs/devops',
+    icon: (
+      <svg {...iconProps}>
+        <path d="M12 2.5l8 4.5v10l-8 4.5L4 17V7l8-4.5z" />
+        <path d="M4 7l8 4.5L20 7" />
+        <path d="M12 11.5v10" />
+      </svg>
+    ),
+    description: (
+      <>
+        Infrastructure as code with Terraform, running workloads on Kubernetes,
+        and managing secrets with HashiCorp Vault.
+      </>
+    ),
+  },
+  {
     title: 'Security',
     to: '/docs/security',
     icon: (

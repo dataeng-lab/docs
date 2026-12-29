@@ -106,6 +106,12 @@ const config: Config = {
         },
         {
           type: 'docSidebar',
+          sidebarId: 'devopsSidebar',
+          position: 'left',
+          label: 'DevOps',
+        },
+        {
+          type: 'docSidebar',
           sidebarId: 'securitySidebar',
           position: 'left',
           label: 'Security',

@@ -44,20 +44,24 @@ covered here.
 
 1. **[LLM essentials](./01-llm-essentials.md)**: tokens, context windows, structured output, cost. The
    vocabulary for everything else.
-2. **[Embeddings and vector search](./02-embeddings-and-vector-search.md)**: how semantic search works and
+2. **[Prompt engineering](./02-prompt-engineering.md)**: writing instructions a model follows reliably, and
+   knowing which problems a prompt can't fix.
+3. **[Embeddings and vector search](./03-embeddings-and-vector-search.md)**: how semantic search works and
    where to store vectors.
-3. **[RAG pipelines](./03-rag-pipelines.md)**: the ingestion and retrieval pipeline behind most AI assistants.
-4. **[Agents and tool use](./04-agents-and-tool-use.md)**: the agent loop, tool design, memory, and when a
+4. **[RAG pipelines](./04-rag-pipelines.md)**: the ingestion and retrieval pipeline behind most AI assistants.
+5. **[Agents and tool use](./05-agents-and-tool-use.md)**: the agent loop, tool design, memory, and when a
    plain workflow is the better choice.
-5. **[Model Context Protocol](./05-model-context-protocol.md)**: the standard way to plug data sources and
+6. **[Context engineering](./06-context-engineering.md)**: choosing what the model sees on each call, and keeping
+   long agent runs accurate and affordable.
+7. **[Model Context Protocol](./07-model-context-protocol.md)**: the standard way to plug data sources and
    tools into agents.
-6. **[Agents on the data platform](./06-agents-on-the-data-platform.md)**: text-to-SQL, semantic layers and
+8. **[Agents on the data platform](./08-agents-on-the-data-platform.md)**: text-to-SQL, semantic layers and
    guardrails on the warehouse.
-7. **[LLMs in data pipelines](./07-llms-in-data-pipelines.md)**: using a model as a batch transformation step.
-8. **[Evaluation and observability](./08-evaluation-and-observability.md)**: testing non-deterministic
-   systems and tracing them in production.
-9. **[Security and governance](./09-security-and-governance.md)**: prompt injection, permissions, PII, audit.
-10. **[Machine learning background](./10-machine-learning-background.md)**: the classic ML concepts (features,
+9. **[LLMs in data pipelines](./09-llms-in-data-pipelines.md)**: using a model as a batch transformation step.
+10. **[Evaluation and observability](./10-evaluation-and-observability.md)**: testing non-deterministic
+    systems and tracing them in production.
+11. **[Security and governance](./11-security-and-governance.md)**: prompt injection, permissions, PII, audit.
+12. **[Machine learning background](./12-machine-learning-background.md)**: the classic ML concepts (features,
     leakage, drift) that still apply.
 
 :::note

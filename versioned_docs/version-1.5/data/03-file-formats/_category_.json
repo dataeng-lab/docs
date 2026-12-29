@@ -1,0 +1,5 @@
+{
+  "label": "File Formats",
+  "position": 3,
+  "description": "How data is encoded on disk: columnar Parquet for analytics, row-based Avro for streaming and exchange."
+}

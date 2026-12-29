@@ -1,0 +1,5 @@
+{
+  "label": "Storage",
+  "position": 2,
+  "description": "Where big data lives: HDFS, data lakes, lakehouses, and how to lay out data so it can be queried efficiently."
+}

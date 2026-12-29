@@ -1,0 +1,5 @@
+{
+  "label": "Design Principles",
+  "position": 1,
+  "description": "Rules of thumb that keep code easy to change: SOLID, DRY, KISS and YAGNI."
+}
