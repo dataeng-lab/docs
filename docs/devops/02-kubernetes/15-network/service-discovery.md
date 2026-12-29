@@ -34,7 +34,7 @@ answers with the list of brokers. The client then connects to each broker direct
 
 So a client outside the cluster can reach the bootstrap address and still fail right after, because
 `kafka-0.kafka.svc.cluster.local` means nothing to it. The brokers need a second listener that advertises addresses
-reachable from outside. [Strimzi](../12-operator/README.md#operators-for-a-data-platform) sets this up for you.
+reachable from outside. [Strimzi](../26-strimzi/README.md#from-outside-the-cluster) sets this up for you.
 
 ### Long-lived connections
 
