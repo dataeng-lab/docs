@@ -52,4 +52,6 @@ kubectl run tmp --rm -it --image=busybox:1.36 --restart=Never -- sh
 | `CreateContainerConfigError` | A ConfigMap or Secret is missing | Events |
 | `Running` but not ready | The readiness probe fails | Probe settings, then the logs |
 
+For everything else that can go wrong, see [Troubleshooting](../../23-troubleshooting/README.md).
+
 To choose which cluster you're talking to, see [Contexts](../cluster.md#contexts).

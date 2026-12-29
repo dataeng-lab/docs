@@ -128,8 +128,9 @@ build, and you can restrict who approves changes to production.
 2. CI commits the new tag to the deployment repository, or opens a pull request for production.
 3. Argo CD sees the commit and applies it.
 
-Use one directory per environment (`dev/`, `prod/`) rather than one branch each. Branches drift apart, and merging between
-them brings changes you didn't want.
+Use one directory per environment (`dev/`, `prod/`), for example with
+[Kustomize overlays](../22-kustomize/README.md#an-overlay), rather than one branch each. Branches drift apart, and
+merging between them brings changes you didn't want.
 
 With many applications, don't create each `Application` by hand. An **ApplicationSet** generates them, here one for each
 directory:

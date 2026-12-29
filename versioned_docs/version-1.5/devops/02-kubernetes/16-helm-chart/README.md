@@ -7,6 +7,8 @@ title: Helm
 **Helm** is the package manager for Kubernetes. A **chart** is a set of templated manifests, **values** fill in the
 templates, and a **release** is one installation of a chart in a cluster.
 
+For your own application in a few environments, [Kustomize](../22-kustomize/README.md#helm-or-kustomize) may be simpler.
+
 ## Install a chart
 
 ```bash

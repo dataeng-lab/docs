@@ -1,5 +1,5 @@
 {
   "label": "Kubernetes",
   "position": 2,
-  "description": "Kubernetes from the first Pod to production concerns: configuration, storage, networking, security, packaging, GitOps and Spark."
+  "description": "Kubernetes from the first Pod to production concerns: configuration, storage, networking, security, packaging, GitOps, upgrades, backups and troubleshooting."
 }
