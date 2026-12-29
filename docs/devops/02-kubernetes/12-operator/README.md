@@ -29,8 +29,8 @@ It also means that a manual change to an object the operator manages doesn't las
 
 | Operator | Manages |
 |---|---|
-| **Strimzi** | Kafka clusters, topics and users |
-| **CloudNativePG** | PostgreSQL, with replicas, backups and failover |
+| **[Strimzi](../26-strimzi/README.md)** | Kafka clusters, topics and users |
+| **[CloudNativePG](../27-cloudnativepg/README.md)** | PostgreSQL, with replicas, backups and failover |
 | **Spark Operator** | [Spark applications](../tools/spark/README.md#run-it-from-a-manifest) as Kubernetes objects |
 | **Flink Kubernetes Operator** | Flink jobs, with savepoints on upgrade |
 | **Prometheus Operator** | Prometheus, its targets and its alerts |

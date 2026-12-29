@@ -87,7 +87,7 @@ spec:
   triggers:
     - type: kafka
       metadata:
-        bootstrapServers: kafka-bootstrap.kafka:9092
+        bootstrapServers: KAFKA_ADDRESS:9092
         consumerGroup: orders-consumer
         topic: orders
         lagThreshold: "1000"       # one replica per 1,000 messages waiting

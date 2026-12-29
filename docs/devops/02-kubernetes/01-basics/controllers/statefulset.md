@@ -106,7 +106,7 @@ other before they become ready, set `podManagementPolicy: Parallel`.
 | Option | You look after |
 |---|---|
 | Managed service (RDS, Cloud SQL, MSK) | Settings and cost |
-| [Operator](../../12-operator/README.md) (CloudNativePG, Strimzi) | The operator, storage, restore tests |
+| [Operator](../../12-operator/README.md) ([CloudNativePG](../../27-cloudnativepg/README.md), [Strimzi](../../26-strimzi/README.md)) | The operator, storage, restore tests |
 | Your own StatefulSet | Everything: replication, failover, backups, upgrades |
 
 For production, take one of the first two. Writing your own is a good exercise, and fine for a development database that

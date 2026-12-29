@@ -16,6 +16,6 @@ Kubernetes runs containers on a group of machines and keeps them running. New to
 | **Deploy them** | [Helm](./16-helm-chart/README.md), [Kustomize](./22-kustomize/README.md), [Argo CD](./18-argocd/README.md), [Custom resources](./11-crd/README.md), [Operators](./12-operator/README.md) |
 | **Watch and repair them** | [Probes](./06-observability/README.md), [Troubleshooting](./23-troubleshooting/README.md) |
 | **Run the cluster** | [Upgrades](./24-upgrades/README.md), [Backup and restore](./25-backup/README.md) |
-| **Data workloads** | [Spark](./tools/spark/README.md) |
+| **Data workloads** | [Spark](./tools/spark/README.md), [Kafka with Strimzi](./26-strimzi/README.md), [PostgreSQL with CloudNativePG](./27-cloudnativepg/README.md) |
 | **Create a cluster** | [minikube and kind](./tools/minikube.md), [kubeadm](./tools/scripts/install-kubernetes.md), [Rancher](./tools/rancher.md), [EKS](../../cloud/aws/03-Compute/04-ecs-eks.md), [GKE](../../cloud/gcp/03-Compute/01-gke.md), [AKS](../../cloud/azure/03-Compute/03-containers.md) |
 | **Certification** | [CKAD commands](./certifications/CKAD/command.md) |

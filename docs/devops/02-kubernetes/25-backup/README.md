@@ -130,8 +130,8 @@ The database's own tools do better. They continuously save the log of changes, s
 example just before a wrong `DELETE`:
 
 - with a **managed database**, turn on point-in-time recovery and check how many days it keeps,
-- with an [operator](../12-operator/README.md) such as CloudNativePG, configure backups to object storage. They include
-  this log,
+- with an operator such as [CloudNativePG](../27-cloudnativepg/README.md#backups), configure backups to object storage.
+  They include this log,
 - for a small database, a daily `pg_dump` in a [CronJob](../01-basics/controllers/job.md) is simple, and easy to restore
   elsewhere.
 
